@@ -76,6 +76,14 @@ Mínima: un agente lee el código directamente, así que la documentación no lo
 - Conventional Commits, verificados por el hook `commit-msg`, y SemVer.
 - Nunca se mezcla un refactor con un commit de adopción o retrofit.
 
+## Opcional, cuando aplica
+No se exige desde el día uno. Cada práctica se adopta cuando se cumple su condición, y la razón se escribe en `AGENTS.md`.
+- **Tests de solo lectura para quien implementa:** cuando un agente o modelo escribe los tests y otro escribe el código. Los tests entran primero en su propio commit, y el harness de quien implementa le niega editar rutas de tests (en Claude Code, una regla `Edit(...)` de deny bajo `permissions`). Quien implementa y puede editar los tests aprende a hacerlos pasar en vez de dejar el código bien.
+- **Gate de arquitectura:** cuando el código tiene capas o dominios cuyas dependencias deben ir en un solo sentido. `import-linter` (Python) o `dependency-cruiser` (Node) se suma a los gates, y su mensaje de error dice cómo arreglar la violación, porque quien lo lee es el agente.
+- **Sandbox:** cuando un agente corre sin supervisión. Corre en el sandbox del harness con una allowlist de red, en su propio git worktree.
+- **Revisión con otro modelo:** cuando un agente revisa un pull request. El revisor es un modelo distinto del autor, que no comparte sus puntos ciegos.
+- **Code owners:** cuando revisa más de una persona. `CODEOWNERS` dirige la revisión humana a los tests y a lo que más cuesta cuando falla: auth, permisos, pagos y datos de usuarios.
+
 ## Cuándo detenerse y preguntar
 - La estructura contradice los gates y arreglarla mueve medio repo. No se fuerza ni se hace a medias: se reporta el alcance real del movimiento.
 - Un gate solo pasa si se debilita.

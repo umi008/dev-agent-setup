@@ -76,6 +76,14 @@ Minimal: an agent reads the code directly, so the documentation does not repeat 
 - Conventional Commits, checked by the `commit-msg` hook, and SemVer.
 - A refactor is never mixed into an adoption or retrofit commit.
 
+## Optional, when it applies
+Not required from day one. Each practice is adopted when its condition holds, and the reason is written in `AGENTS.md`.
+- **Read-only tests for the implementer:** when one agent or model writes the tests and another writes the code. The tests land in their own commit first, and the implementer's harness denies it edits to test paths (in Claude Code, an `Edit(...)` deny rule under `permissions`). An implementer that can edit the tests learns to make them pass instead of making the code right.
+- **Architecture gate:** when the code has layers or domains whose dependencies must go one way. `import-linter` (Python) or `dependency-cruiser` (Node) joins the gates, and its error message says how to fix the violation, because the agent is the one reading it.
+- **Sandbox:** when an agent runs unattended. It runs in the harness sandbox with a network allowlist, in its own git worktree.
+- **Review by another model:** when an agent reviews a pull request. The reviewer is a different model from the author, which does not share its blind spots.
+- **Code owners:** when more than one person reviews. `CODEOWNERS` routes human review to the tests and to what costs most when it fails: auth, permissions, payments and user data.
+
 ## When to stop and ask
 - The structure contradicts the gates and fixing it moves half the repo. Do not force it or half-do it: report the real scope of the move.
 - A gate only passes if it is weakened.
