@@ -23,7 +23,7 @@ Vercel).
 ## De un vistazo
 
 - **Reproducible:** lockfile commiteado, instalación con `--locked`, runtime fijado.
-- **Con gates:** lint, formato, tipos strict, tests con piso de 80% de coverage, verificación de
+- **Con gates:** lint, formato, tipos strict, tests con piso de 80% de coverage de líneas y ramas, verificación de
   cero comentarios y auditoría de dependencias. Nada está «en verde» hasta correr los gates y mostrar su salida.
 - **Sin supresiones:** ni `noqa`, ni `type: ignore`, ni `eslint-disable`. Se arregla la causa, o se
   detiene y pregunta.
@@ -50,7 +50,8 @@ Stacks: Python 3.14 con [uv](https://docs.astral.sh/uv/), y Node/React con
 
 Los snippets de `es/ejemplos/config.md` se corrieron el 2026-10-14 y de nuevo el 2026-10-20 en
 proyectos mínimos de Python y React: los gates pasan en verde, y las verificaciones de cero
-comentarios, coverage, dependencias, secretos y mensaje de commit fallan cuando deben.
+comentarios, coverage, dependencias, secretos y mensaje de commit fallan cuando deben. Los snippets
+de fuerza de tests (branch coverage, mutation testing y tests de propiedad) se corrieron el 2026-11-28.
 `scripts/ci.sh` se corrió primero en un contenedor Ubuntu limpio y de nuevo el 2026-10-20. Los snippets de host de `es/ejemplos/ci.md`
 se contrastaron con la documentación de cada host, no se corrieron en los hosts. Los límites
 conocidos están anotados en esos archivos.

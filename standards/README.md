@@ -22,7 +22,7 @@ Vercel).
 ## At a glance
 
 - **Reproducible:** lockfile committed, installs with `--locked`, runtime pinned.
-- **Gated:** lint, format, strict types, tests with an 80% coverage floor, a zero-comments check and a
+- **Gated:** lint, format, strict types, tests with an 80% line and branch coverage floor, a zero-comments check and a
   dependency audit.
   Nothing is "green" until the gates run and their output is shown.
 - **No suppressions:** no `noqa`, `type: ignore` or `eslint-disable`. Fix the cause, or stop and ask.
@@ -49,7 +49,8 @@ Stacks: Python 3.14 with [uv](https://docs.astral.sh/uv/), and Node/React with
 
 The snippets in `en/examples/config.md` were run on 2026-10-14 and again on 2026-10-20 in minimal
 Python and React projects: the gates pass green, and the zero-comments, coverage, dependency, secrets
-and commit-message checks fail when they should. `scripts/ci.sh` was first run in a clean Ubuntu
+and commit-message checks fail when they should. The test-strength snippets (branch coverage, mutation
+testing and property tests) were run on 2026-11-28. `scripts/ci.sh` was first run in a clean Ubuntu
 container and rerun on 2026-10-20. The host snippets in `en/examples/ci.md` were
 checked against each host's documentation, not run on the hosts. Known limits are listed in those
 files.

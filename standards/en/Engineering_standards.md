@@ -31,7 +31,7 @@ Always LTS or the latest stable release, never experimental versions (alpha, bet
 
 ## Coverage
 - The floor is declared **only in the tool config**, never in the pipeline.
-- The threshold is 80%: `fail_under = 80` in Python and the 80 threshold in the Vitest config.
+- The threshold is 80% and counts branches, not just lines: `branch = true` with `fail_under = 80` in Python, and the 80 thresholds in the Vitest config, `branches` included. A test that runs every line but never takes the other side of an `if` does not reach it.
 - In brownfield the floor starts at the value measured today and only goes up. The gap against 80 is recorded as debt with a plan to close it.
 
 ## Tests
@@ -41,6 +41,9 @@ Always LTS or the latest stable release, never experimental versions (alpha, bet
 - **Hermetic and parallel:** no shared state; `tmp_path`, ephemeral ports, zero network after sync, no ordering between tests. They must run the same from a clean clone. In Python, `pytest-xdist` (`-n auto`) runs them in parallel and `pytest-randomly` shuffles their order on every run; Vitest already runs test files in parallel.
 - **Bug fix:** starts with a test that reproduces the bug. Without it, the fix is postponed.
 - **Behavior, not implementation:** tests assert what is observable. A flaky test goes to quarantine; it is not tolerated.
+- **Test strength:** coverage shows that the code ran, not that a test would notice it breaking. Before a change is called done, mutation testing runs on the code it touched (`uv run mutmut run`, `pnpm exec stryker run`), and each surviving mutant gets the missing assertion or a reason in the pull request. It is not a CI gate: it costs one test run per mutant.
+- **Properties:** parsers, serialization, calculations and validation get, besides examples, a property test that states an invariant (`parse(dump(x)) == x`, a discount never raises the price): Hypothesis in Python, `@fast-check/vitest` in Node. The minimal counterexample it prints becomes a fixed example test.
+- **Rewrites and migrations:** proven by differential, not by reading. The old implementation stays as the oracle, both receive the same inputs and the outputs must match exactly; a difference is a bug until it is explained. An updated snapshot is reviewed like code: regenerating it to turn green is weakening a test.
 - **Done means seen working:** green tests are necessary, not sufficient. A UI change is checked in a real browser (`playwright-cli`), and a CLI or API change is run once end to end, before it is called done.
 
 ## Structure

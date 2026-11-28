@@ -1,6 +1,6 @@
 # Config de referencia
 
-Cada snippet se probó el 2026-10-14 y de nuevo el 2026-10-20 en proyectos mínimos (Python, y React con Vite): los gates pasan en verde, y las verificaciones de cero comentarios, coverage, dependencias, secretos y mensaje de commit fallan cuando deben.
+Cada snippet se probó el 2026-10-14 y de nuevo el 2026-10-20 en proyectos mínimos (Python, y React con Vite): los gates pasan en verde, y las verificaciones de cero comentarios, coverage, dependencias, secretos y mensaje de commit fallan cuando deben. Los snippets de fuerza de tests (branch coverage, mutmut, Stryker, Hypothesis y fast-check) se corrieron el 2026-11-28 sobre una función con un test débil: el branch coverage bajó de 100% con todas las líneas cubiertas, los mutantes sobrevivieron, y ambos desaparecieron cuando las aserciones fueron reales.
 
 ## Python
 
@@ -19,7 +19,7 @@ requires-python = "==3.14.*"
 dependencies = []
 
 [dependency-groups]
-dev = ["mypy", "pytest", "pytest-cov", "pytest-randomly", "pytest-xdist", "ruff"]
+dev = ["hypothesis", "mutmut", "mypy", "pytest", "pytest-cov", "pytest-randomly", "pytest-xdist", "ruff"]
 
 [tool.ruff]
 line-length = 100
@@ -29,13 +29,18 @@ strict = true
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
+testpaths = ["tests"]
 markers = ["integration: wiring real", "slow: lento", "e2e: flujo completo"]
 
 [tool.coverage.run]
 source = ["src"]
+branch = true
 
 [tool.coverage.report]
 fail_under = 80
+
+[tool.mutmut]
+source_paths = ["src/"]
 ```
 
 `tests/test_sin_comentarios.py`: falla ante cualquier comentario, incluidas las supresiones (`noqa`, `type: ignore`).
@@ -62,6 +67,8 @@ def test_sin_comentarios() -> None:
 Primer uso: `uv lock && uv sync --locked`. Después, los gates de la tabla.
 
 - **`pytest-xdist` y `pytest-randomly`** convierten «herméticos y paralelos» en un gate: `-n auto` reparte los tests en un worker por CPU y el orden cambia en cada corrida. Un test que depende de otro falla tarde o temprano; la corrida imprime `Using --randomly-seed=<n>`, y pasar ese flag reproduce el orden.
+- **El branch coverage baja el número.** Con `branch = true` el mismo `fail_under` cuenta también las ramas no tomadas, así que un proyecto que estaba en 80% puede bajar en la primera corrida. En brownfield, el piso arranca en el valor nuevo.
+- **Mutation testing: `uv run mutmut run`, y después `uv run mutmut results`** lista los mutantes que sobreviven y `uv run mutmut show <nombre>` imprime el cambio que ningún test notó. `mutmut run` sale con 0 aunque haya sobrevivientes, por eso es una verificación antes de dar un cambio por hecho y no un gate. Trabaja sobre una copia en `mutants/`: esa carpeta va en `.gitignore`, y `testpaths = ["tests"]` evita que pytest recoja los tests copiados.
 - **`uv audit` es una preview de uv.** `--preview-features audit-command` la acepta de forma explícita y silencia el aviso; `--locked` audita el lockfile commiteado. Falla ante cualquier vulnerabilidad conocida, y `uv lock --upgrade-package <nombre>` lleva el paquete a una versión corregida.
 
 ## Frontend (Node / React)
@@ -71,7 +78,7 @@ Setup. Nadie teclea una versión: `pnpm init` escribe el pin de pnpm y `pnpm run
 pnpm init
 pnpm runtime set node lts
 pnpm add react react-dom
-pnpm add -D typescript@6 vite @vitejs/plugin-react vitest @vitest/coverage-v8 jsdom @testing-library/react @testing-library/dom @types/react @types/react-dom @types/node@24 eslint typescript-eslint eslint-plugin-react-hooks prettier
+pnpm add -D typescript@6 vite @vitejs/plugin-react vitest @vitest/coverage-v8 jsdom @testing-library/react @testing-library/dom @types/react @types/react-dom @types/node@24 eslint typescript-eslint eslint-plugin-react-hooks prettier fast-check @fast-check/vitest @stryker-mutator/core @stryker-mutator/vitest-runner
 ```
 
 `package.json` (solo lo relevante; las versiones son las que escribieron las herramientas el día de la prueba)
@@ -109,7 +116,7 @@ pnpm add -D typescript@6 vite @vitejs/plugin-react vitest @vitest/coverage-v8 js
 }
 ```
 
-`.prettierignore`: `coverage`, `dist` y `pnpm-lock.yaml`. `.gitignore`: `node_modules`, `coverage`, `dist` y `.env`.
+`.prettierignore`: `coverage`, `dist`, `reports` y `pnpm-lock.yaml`. `.gitignore`: `node_modules`, `coverage`, `dist`, `reports`, `.stryker-tmp` y `.env`.
 
 `vite.config.ts`
 ```ts
@@ -124,10 +131,21 @@ export default defineConfig({
     coverage: {
       provider: "v8",
       include: ["src/**/*.{ts,tsx}"],
-      thresholds: { lines: 80, functions: 80, statements: 80 },
+      thresholds: { lines: 80, functions: 80, statements: 80, branches: 80 },
     },
   },
 });
+```
+
+`stryker.config.json`: mutation testing. `incremental` vuelve a correr solo los mutantes cuyo código o tests cambiaron desde la última corrida.
+```json
+{
+  "testRunner": "vitest",
+  "plugins": ["@stryker-mutator/vitest-runner"],
+  "mutate": ["src/**/*.ts", "src/**/*.tsx"],
+  "incremental": true,
+  "reporters": ["clear-text", "progress"]
+}
 ```
 
 `tests/setup.ts`
@@ -178,7 +196,7 @@ const noComments = {
 };
 
 export default defineConfig([
-  { ignores: ["coverage", "dist"] },
+  { ignores: ["coverage", "dist", "reports", ".stryker-tmp"] },
   { linterOptions: { noInlineConfig: true } },
   tseslint.configs.recommended,
   reactHooks.configs.flat.recommended,
@@ -198,6 +216,8 @@ export default defineConfig([
 - **Las defensas de supply chain están activas.** Desde pnpm 11, `minimumReleaseAge` (un día) salta las versiones publicadas en las últimas 24 horas y `blockExoticSubdeps` rechaza dependencias transitivas desde git o URLs de tarball. El 2026-10-20 `pnpm add` resolvió `typescript-eslint` 8.71.2, no la 8.72.0 publicada el día anterior: es la defensa funcionando, no un lockfile viejo.
 - **Testing Library necesita `tests/setup.ts`.** Sin globals no limpia entre tests y el segundo falla con "Found multiple elements".
 - **`react-hooks`** es parte del gate de lint: falla ante un hook llamado de forma condicional.
+- **Mutation testing: `pnpm exec stryker run`** imprime cada mutante que sobrevive con su archivo y línea. `plugins` hace falta con pnpm: sin él Stryker no encuentra el runner de Vitest (`Cannot find TestRunner plugin "vitest"`). El estado incremental vive en `reports/stryker-incremental.json` y la corrida trabaja en `.stryker-tmp`, así que ambos quedan fuera de git y de ESLint.
+- **Tests de propiedad: `import { fc, test } from "@fast-check/vitest"`** y `test.prop([fc.double({ min: 0, max: 1e6, noNaN: true }), fc.boolean()])("never raises the price", (price, vip) => ...)`. Al fallar imprime el contraejemplo, por ejemplo `Counterexample: [2.5e-323,true]`.
 
 ## Hooks y secretos
 

@@ -31,7 +31,7 @@ Siempre LTS o la última estable, nunca versiones experimentales (alpha, beta, R
 
 ## Coverage
 - El piso se declara **solo en la config de la herramienta**, nunca en el pipeline.
-- El umbral es 80%: `fail_under = 80` en Python y el umbral de 80 en la config de Vitest.
+- El umbral es 80% y cuenta ramas, no solo líneas: `branch = true` con `fail_under = 80` en Python, y los umbrales de 80 en la config de Vitest, `branches` incluido. Un test que ejecuta cada línea pero nunca toma el otro lado de un `if` no lo alcanza.
 - En brownfield el piso arranca en el valor medido hoy y solo sube. La brecha frente a 80 se registra como deuda con un plan de subida.
 
 ## Tests
@@ -41,6 +41,9 @@ Siempre LTS o la última estable, nunca versiones experimentales (alpha, beta, R
 - **Herméticos y paralelos:** sin estado compartido, con `tmp_path`, puertos efímeros, cero red tras el sync y sin orden entre tests. Deben correr igual desde un clon limpio. En Python, `pytest-xdist` (`-n auto`) los corre en paralelo y `pytest-randomly` baraja su orden en cada corrida; Vitest ya corre los archivos de test en paralelo.
 - **Bug fix:** empieza con un test que reproduce el bug. Sin ese test, el fix está pospuesto.
 - **Comportamiento, no implementación:** los tests afirman lo observable. Un test flaky pasa a cuarentena, no se tolera.
+- **Fuerza de los tests:** el coverage muestra que el código corrió, no que un test notaría si se rompe. Antes de dar un cambio por hecho, el mutation testing corre sobre el código que tocó (`uv run mutmut run`, `pnpm exec stryker run`), y cada mutante que sobrevive recibe la aserción que falta o una razón en el pull request. No es un gate de CI: cuesta una corrida de tests por mutante.
+- **Propiedades:** parsers, serialización, cálculos y validación llevan, además de ejemplos, un test de propiedad que enuncia un invariante (`parse(dump(x)) == x`, un descuento nunca sube el precio): Hypothesis en Python, `@fast-check/vitest` en Node. El contraejemplo mínimo que imprime se vuelve un test de ejemplo fijo.
+- **Reescrituras y migraciones:** se prueban por diferencial, no leyendo. La implementación vieja queda como oráculo, las dos reciben las mismas entradas y las salidas deben coincidir exactamente; una diferencia es un bug hasta que se explica. Un snapshot actualizado se revisa como código: regenerarlo para ponerlo en verde es debilitar un test.
 - **Hecho es visto funcionando:** los tests en verde son necesarios, no suficientes. Un cambio de UI se revisa en un navegador real (`playwright-cli`), y un cambio de CLI o API se corre una vez de punta a punta, antes de darlo por hecho.
 
 ## Estructura
