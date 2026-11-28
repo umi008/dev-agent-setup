@@ -99,6 +99,25 @@ The four document skills are also published as the Claude Code plugin
 `document-skills@anthropic-agent-skills` (`/plugin install document-skills@anthropic-agent-skills`).
 Pick one route, not both.
 
+## Own skills
+
+Skills I wrote myself live in this repo, one folder each under `skills/`. They are linked rather
+than copied, so editing the repo edits the installed skill.
+
+| Skill | For |
+| --- | --- |
+| [`oss-contribute`](oss-contribute/SKILL.md) | Finds open-source issues worth taking at the difficulties you ask for, checks each repo's contribution and AI rules and whether someone already took the issue, then forks, clones, fixes and tests each one, and opens one PR per issue once you approve it. |
+
+Link them from a clone of this repo:
+
+```bash
+ln -s "$PWD/skills/oss-contribute" ~/.agents/skills/oss-contribute
+ln -s ../../.agents/skills/oss-contribute ~/.claude/skills/oss-contribute
+```
+
+`oss-contribute` needs an authenticated [`gh`](https://cli.github.com) and `jq`. It clones into
+`$OSS_WORKSPACE`, or `~/oss` when that is unset.
+
 ## Pinning
 
 There is no `skills-lock.json` in this repo on purpose: the set is small enough to read from the

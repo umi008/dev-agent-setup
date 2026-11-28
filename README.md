@@ -34,7 +34,7 @@ read the whole thing in ten minutes.
 | --- | --- | --- |
 | **Engineering standard** | One short, enforceable standard — versions, gates, tests, structure, observability, docs — with adoption prompts and the config for every gate. Written for coding agents, so the rules are backed by gates that fail, not by prose. | [`standards/`](standards/README.md) |
 | **MCP servers** | The MCP servers I run and what each one is for: Tavily, Context7, Engram — with Exa and Firecrawl as drop-in alternatives to Tavily, and the Playwright MCP as an option next to the `playwright-cli` skill. | [`mcps/MCPS.md`](mcps/MCPS.md) |
-| **Skills** | 25 agent skills, installed globally from their upstream repos with the `skills` CLI into `~/.agents/skills` and linked into `~/.claude/skills` for Claude Code. | [`skills/SKILLS.md`](skills/SKILLS.md) |
+| **Skills** | 25 agent skills, installed globally from their upstream repos with the `skills` CLI into `~/.agents/skills` and linked into `~/.claude/skills` for Claude Code, plus `oss-contribute`, a skill of my own for turning open-source issues into PRs. | [`skills/SKILLS.md`](skills/SKILLS.md) |
 
 ## Used with Gentle AI
 
@@ -68,7 +68,8 @@ and the skills and skip Gentle AI entirely.
 ├── mcps/
 │   └── MCPS.md             the MCP servers I run
 └── skills/
-    └── SKILLS.md           install commands and inventory
+    ├── SKILLS.md           install commands and inventory
+    └── oss-contribute/     my own skill: open-source issues to PRs
 ```
 
 ## How to use it
@@ -100,7 +101,9 @@ npx skills ls -g
 npx skills update -g -y
 ```
 
-See [`skills/SKILLS.md`](skills/SKILLS.md) for the command set and the inventory.
+See [`skills/SKILLS.md`](skills/SKILLS.md) for the command set and the inventory. The skills I wrote
+myself, such as `oss-contribute`, live in this repo and are linked from a clone instead; the same file
+has the two commands.
 
 ### Quick start (let an agent do it)
 

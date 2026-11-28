@@ -34,7 +34,7 @@ aprender. Puedes leerlo completo en diez minutos.
 | --- | --- | --- |
 | **Estándar de ingeniería** | Un estándar corto y ejecutable — versiones, gates, tests, estructura, observabilidad, docs — con prompts de adopción y la config de cada gate. Está escrito para agentes de código, así que cada regla se respalda con un gate que falla, no con prosa. | [`standards/README.es.md`](standards/README.es.md) |
 | **Servidores MCP** | Los MCPs que uso y para qué sirve cada uno: Tavily, Context7, Engram — con Exa y Firecrawl como alternativas directas a Tavily, y el MCP de Playwright como opción junto a la skill `playwright-cli`. | [`mcps/MCPS.md`](mcps/MCPS.md) |
-| **Skills** | 25 skills de agente, instaladas globalmente desde sus repos upstream con el CLI `skills` en `~/.agents/skills` y enlazadas en `~/.claude/skills` para Claude Code. | [`skills/SKILLS.md`](skills/SKILLS.md) |
+| **Skills** | 25 skills de agente, instaladas globalmente desde sus repos upstream con el CLI `skills` en `~/.agents/skills` y enlazadas en `~/.claude/skills` para Claude Code, más `oss-contribute`, una skill propia para convertir issues de open source en PRs. | [`skills/SKILLS.md`](skills/SKILLS.md) |
 
 ## Se usa con Gentle AI
 
@@ -68,7 +68,8 @@ de MCPs y las skills y prescindir de Gentle AI.
 ├── mcps/
 │   └── MCPS.md             los servidores MCP que uso
 └── skills/
-    └── SKILLS.md           comandos de instalación e inventario
+    ├── SKILLS.md           comandos de instalación e inventario
+    └── oss-contribute/     skill propia: de issues de open source a PRs
 ```
 
 ## Cómo se usa
@@ -100,7 +101,9 @@ npx skills ls -g
 npx skills update -g -y
 ```
 
-Mira [`skills/SKILLS.md`](skills/SKILLS.md) para los comandos y el inventario.
+Mira [`skills/SKILLS.md`](skills/SKILLS.md) para los comandos y el inventario. Las skills que escribí
+yo, como `oss-contribute`, viven en este repo y se enlazan desde un clon; el mismo archivo tiene los
+dos comandos.
 
 ### Arranque rápido (que lo haga un agente)
 

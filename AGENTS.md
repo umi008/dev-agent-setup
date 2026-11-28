@@ -7,7 +7,8 @@ repo itself.
 ## What this repo is
 
 A personal, harness-agnostic agent setup shared publicly: one engineering standard (bilingual), one
-MCP list, one pinned skill set. Minimal on purpose. No installer, no framework, no vendored skills.
+MCP list, one pinned skill set, plus the few skills I write myself under `skills/<name>/`. Minimal on
+purpose. No installer, no framework, no vendored skills.
 
 ## Ground rules
 
@@ -30,6 +31,7 @@ A change in one place usually needs edits in the others:
 | --- | --- |
 | the standard under `standards/en/` | its Spanish copy under `standards/es/`, keeping the same structure and file names per language |
 | the skill set | the install commands **and** the inventory in `skills/SKILLS.md`, and the skill count in `README.md` and `README.es.md` |
+| a skill of your own under `skills/<name>/` | the "Own skills" table in `skills/SKILLS.md`; run every command its `SKILL.md` documents before committing |
 | `mcps/MCPS.md` | the MCP row in both READMEs and their credentials tables |
 | the directory layout | the layout tree in `README.md` and `README.es.md` |
 | anything in the root READMEs | its counterpart in the other language |
