@@ -31,8 +31,16 @@ done <<<"$files"
 
 echo "== external merges since $since"
 # PRs merged from people outside the project: proof the repo actually merges outside work.
+# Bots and staff with private org membership also show up as CONTRIBUTOR, so list the human logins:
+# a merger of PRs (see `gh pr view N --json mergedBy`) is a maintainer, not outside work.
 gh search prs --repo "$repo" --merged --merged-at ">$since" --limit 100 \
-  --json authorAssociation --jq 'group_by(.authorAssociation) | map({(.[0].authorAssociation): length}) | add // {}'
+  --json author,authorAssociation --jq '
+    (group_by(.authorAssociation) | map({(.[0].authorAssociation): length}) | add // {} | tostring),
+    "human non-member authors: " + (
+      [ .[] | select(.authorAssociation | IN("CONTRIBUTOR","FIRST_TIME_CONTRIBUTOR","NONE"))
+            | select((.author.is_bot // false) | not)
+            | .author.login | select(test("\\[bot\\]$|-bot$|^github-actions") | not) ]
+      | group_by(.) | map("\(.[0])(\(length))") | join(" ") | if . == "" then "(none)" else . end )'
 
 echo "== my open PRs here"
 gh pr list --repo "$repo" --author "@me" --state open --json number,title,url --jq '.[] | "#\(.number) \(.title) \(.url)"' || true
