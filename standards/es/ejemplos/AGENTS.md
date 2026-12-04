@@ -7,7 +7,7 @@ API de pedidos en Python 3.14. Estándar completo: `Engineering_standards.md`.
 - Gates, en este orden:
   1. `uv run ruff check .`
   2. `uv run ruff format --check .`
-  3. `uv run mypy src`
+  3. `uv run ty check src`
   4. `uv run pytest -n auto -m "not slow and not e2e" --cov=src`
   5. `uv audit --locked --preview-features audit-command`
   6. `uvx --python 3.14 pre-commit run secrets --all-files --hook-stage manual`
@@ -26,7 +26,7 @@ docs/decisiones.md
 
 ## Reglas para agentes
 - Cero comentarios. El porqué va en nombres, tests o `docs/decisiones.md`. Solo docstring de una línea en la API pública.
-- Cero workarounds y cero supresiones (`noqa`, `type: ignore`, `pragma`, `fmt: off`): se arregla la causa.
+- Cero workarounds y cero supresiones (`noqa`, `type: ignore`, `ty: ignore`, `pragma`, `fmt: off`): se arregla la causa.
 - Dependencias solo con `uv add`. Nunca editar `uv.lock` a mano.
 - Secretos nunca en el repo: `.env` va en `.gitignore`, `.env.example` lista solo los nombres.
 - Un patrón, una forma: copiar el ejemplo existente.

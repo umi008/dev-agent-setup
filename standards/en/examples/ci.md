@@ -20,7 +20,7 @@ if [ -f uv.lock ]; then
   uv sync --locked
   uv run ruff check .
   uv run ruff format --check .
-  uv run mypy src
+  uv run ty check src
   uv run pytest -n auto -m "not slow and not e2e" --cov=src
   uv audit --locked --preview-features audit-command
 fi

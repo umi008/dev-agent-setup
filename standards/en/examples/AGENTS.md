@@ -7,7 +7,7 @@ Orders API on Python 3.14. Full standard: `Engineering_standards.md`.
 - Gates, in this order:
   1. `uv run ruff check .`
   2. `uv run ruff format --check .`
-  3. `uv run mypy src`
+  3. `uv run ty check src`
   4. `uv run pytest -n auto -m "not slow and not e2e" --cov=src`
   5. `uv audit --locked --preview-features audit-command`
   6. `uvx --python 3.14 pre-commit run secrets --all-files --hook-stage manual`
@@ -26,7 +26,7 @@ docs/decisions.md
 
 ## Rules for agents
 - Zero comments. The why goes in names, tests or `docs/decisions.md`. Only a one-line docstring on the public API.
-- Zero workarounds and zero suppressions (`noqa`, `type: ignore`, `pragma`, `fmt: off`): fix the cause.
+- Zero workarounds and zero suppressions (`noqa`, `type: ignore`, `ty: ignore`, `pragma`, `fmt: off`): fix the cause.
 - Dependencies only with `uv add`. Never edit `uv.lock` by hand.
 - Secrets never in the repo: `.env` is git-ignored, `.env.example` lists names only.
 - One pattern, one way: copy the existing example.

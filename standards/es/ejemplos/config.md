@@ -1,6 +1,6 @@
 # Config de referencia
 
-Cada snippet se probó el 2026-10-14 y de nuevo el 2026-10-20 en proyectos mínimos (Python, y React con Vite): los gates pasan en verde, y las verificaciones de cero comentarios, coverage, dependencias, secretos y mensaje de commit fallan cuando deben. Los snippets de fuerza de tests (branch coverage, mutmut, Stryker, Hypothesis y fast-check) se corrieron el 2026-11-28 sobre una función con un test débil: el branch coverage bajó de 100% con todas las líneas cubiertas, los mutantes sobrevivieron, y ambos desaparecieron cuando las aserciones fueron reales.
+Cada snippet se probó el 2026-10-14 y de nuevo el 2026-10-20 en proyectos mínimos (Python, y React con Vite): los gates pasan en verde, y las verificaciones de cero comentarios, coverage, dependencias, secretos y mensaje de commit fallan cuando deben. Los snippets de fuerza de tests (branch coverage, mutmut, Stryker, Hypothesis y fast-check) se corrieron el 2026-11-28 sobre una función con un test débil: el branch coverage bajó de 100% con todas las líneas cubiertas, los mutantes sobrevivieron, y ambos desaparecieron cuando las aserciones fueron reales. El snippet de ty se corrió el 2026-12-04 con ty 1.1.0: falla ante un tipo de retorno incorrecto, un argumento de tipo omitido y una división entre cero, y pasa con código limpio.
 
 ## Python
 
@@ -19,13 +19,16 @@ requires-python = "==3.14.*"
 dependencies = []
 
 [dependency-groups]
-dev = ["hypothesis", "mutmut", "mypy", "pytest", "pytest-cov", "pytest-randomly", "pytest-xdist", "ruff"]
+dev = ["hypothesis", "mutmut", "pytest", "pytest-cov", "pytest-randomly", "pytest-xdist", "ruff", "ty"]
 
 [tool.ruff]
 line-length = 100
 
-[tool.mypy]
-strict = true
+[tool.ruff.lint]
+extend-select = ["ANN"]
+
+[tool.ty.rules]
+all = "error"
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
@@ -43,7 +46,7 @@ fail_under = 80
 source_paths = ["src/"]
 ```
 
-`tests/test_sin_comentarios.py`: falla ante cualquier comentario, incluidas las supresiones (`noqa`, `type: ignore`).
+`tests/test_sin_comentarios.py`: falla ante cualquier comentario, incluidas las supresiones (`noqa`, `type: ignore`, `ty: ignore`).
 ```python
 import tokenize
 from pathlib import Path
@@ -69,6 +72,7 @@ Primer uso: `uv lock && uv sync --locked`. Después, los gates de la tabla.
 - **`pytest-xdist` y `pytest-randomly`** convierten «herméticos y paralelos» en un gate: `-n auto` reparte los tests en un worker por CPU y el orden cambia en cada corrida. Un test que depende de otro falla tarde o temprano; la corrida imprime `Using --randomly-seed=<n>`, y pasar ese flag reproduce el orden.
 - **El branch coverage baja el número.** Con `branch = true` el mismo `fail_under` cuenta también las ramas no tomadas, así que un proyecto que estaba en 80% puede bajar en la primera corrida. En brownfield, el piso arranca en el valor nuevo.
 - **Mutation testing: `uv run mutmut run`, y después `uv run mutmut results`** lista los mutantes que sobreviven y `uv run mutmut show <nombre>` imprime el cambio que ningún test notó. `mutmut run` sale con 0 aunque haya sobrevivientes, por eso es una verificación antes de dar un cambio por hecho y no un gate. Trabaja sobre una copia en `mutants/`: esa carpeta va en `.gitignore`, y `testpaths = ["tests"]` evita que pytest recoja los tests copiados.
+- **Los tipos strict son ty más ruff.** ty no tiene un interruptor `strict`: `all = "error"` enciende todas las reglas, incluidas las opcionales (`missing-type-argument`, `division-by-zero`, `possibly-missing-attribute`), y sube los avisos a errores. ty infiere los tipos de las funciones sin anotar en vez de rechazarlas, así que las reglas `ANN` de ruff son las que exigen las anotaciones, como hacía `strict` en mypy. ty no tiene plugins: un proyecto que depende de un plugin de mypy (Django, el plugin de pydantic) se queda en mypy y lo deja escrito como excepción.
 - **`uv audit` es una preview de uv.** `--preview-features audit-command` la acepta de forma explícita y silencia el aviso; `--locked` audita el lockfile commiteado. Falla ante cualquier vulnerabilidad conocida, y `uv lock --upgrade-package <nombre>` lleva el paquete a una versión corregida.
 
 ## Frontend (Node / React)

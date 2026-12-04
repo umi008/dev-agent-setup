@@ -1,6 +1,6 @@
 # Reference config
 
-Every snippet was tested on 2026-10-14 and again on 2026-10-20 in minimal projects (Python, and React with Vite): the gates pass green, and the zero-comments, coverage, dependency, secrets and commit-message checks fail when they should. The test-strength snippets (branch coverage, mutmut, Stryker, Hypothesis and fast-check) were run on 2026-11-28 against a function with a weak test: branch coverage dropped below 100% with every line covered, the mutants survived, and both disappeared once the assertions were real.
+Every snippet was tested on 2026-10-14 and again on 2026-10-20 in minimal projects (Python, and React with Vite): the gates pass green, and the zero-comments, coverage, dependency, secrets and commit-message checks fail when they should. The test-strength snippets (branch coverage, mutmut, Stryker, Hypothesis and fast-check) were run on 2026-11-28 against a function with a weak test: branch coverage dropped below 100% with every line covered, the mutants survived, and both disappeared once the assertions were real. The ty snippet was run on 2026-12-04 with ty 1.1.0: it fails on a wrong return type, an omitted type argument and a division by zero, and passes on clean code.
 
 ## Python
 
@@ -19,13 +19,16 @@ requires-python = "==3.14.*"
 dependencies = []
 
 [dependency-groups]
-dev = ["hypothesis", "mutmut", "mypy", "pytest", "pytest-cov", "pytest-randomly", "pytest-xdist", "ruff"]
+dev = ["hypothesis", "mutmut", "pytest", "pytest-cov", "pytest-randomly", "pytest-xdist", "ruff", "ty"]
 
 [tool.ruff]
 line-length = 100
 
-[tool.mypy]
-strict = true
+[tool.ruff.lint]
+extend-select = ["ANN"]
+
+[tool.ty.rules]
+all = "error"
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
@@ -43,7 +46,7 @@ fail_under = 80
 source_paths = ["src/"]
 ```
 
-`tests/test_no_comments.py`: fails on any comment, suppressions included (`noqa`, `type: ignore`).
+`tests/test_no_comments.py`: fails on any comment, suppressions included (`noqa`, `type: ignore`, `ty: ignore`).
 ```python
 import tokenize
 from pathlib import Path
@@ -69,6 +72,7 @@ First use: `uv lock && uv sync --locked`. Then, the gates from the table.
 - **`pytest-xdist` and `pytest-randomly`** turn "hermetic and parallel" into a gate: `-n auto` spreads the tests over one worker per CPU and the order changes on every run. A test that depends on another one fails sooner or later; the run prints `Using --randomly-seed=<n>`, and passing that flag reproduces the order.
 - **Branch coverage lowers the number.** With `branch = true` the same `fail_under` also counts the branches not taken, so a project that was at 80% can drop on the first run. In brownfield, the floor starts at the new value.
 - **Mutation testing: `uv run mutmut run`, then `uv run mutmut results`** lists the surviving mutants and `uv run mutmut show <name>` prints the change that no test noticed. `mutmut run` exits 0 even with survivors, which is why it is a check before calling a change done and not a gate. It works on a copy in `mutants/`: that folder goes in `.gitignore`, and `testpaths = ["tests"]` keeps pytest from collecting the copied tests.
+- **Strict types are ty plus ruff.** ty has no `strict` switch: `all = "error"` turns on every rule, the opt-in ones included (`missing-type-argument`, `division-by-zero`, `possibly-missing-attribute`), and promotes warnings to errors. ty infers the types of unannotated functions instead of rejecting them, so ruff's `ANN` rules are the ones that require the annotations, as `strict` did in mypy. ty has no plugins: a project that depends on a mypy plugin (Django, the pydantic plugin) stays on mypy and writes it down as an exception.
 - **`uv audit` is a uv preview.** `--preview-features audit-command` accepts it explicitly and silences the warning; `--locked` audits the committed lockfile. It fails on any known vulnerability, and `uv lock --upgrade-package <name>` moves the package to a fixed version.
 
 ## Frontend (Node / React)
