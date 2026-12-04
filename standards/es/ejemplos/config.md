@@ -1,6 +1,6 @@
 # Config de referencia
 
-Cada snippet se probó el 2026-10-14 y de nuevo el 2026-10-20 en proyectos mínimos (Python, y React con Vite): los gates pasan en verde, y las verificaciones de cero comentarios, coverage, dependencias, secretos y mensaje de commit fallan cuando deben. Los snippets de fuerza de tests (branch coverage, mutmut, Stryker, Hypothesis y fast-check) se corrieron el 2026-11-28 sobre una función con un test débil: el branch coverage bajó de 100% con todas las líneas cubiertas, los mutantes sobrevivieron, y ambos desaparecieron cuando las aserciones fueron reales. El snippet de ty se corrió el 2026-12-04 con ty 1.1.0: falla ante un tipo de retorno incorrecto, un argumento de tipo omitido y una división entre cero, y pasa con código limpio.
+Cada snippet se probó el 2026-10-14 y de nuevo el 2026-10-20 en proyectos mínimos (Python, y React con Vite): los gates pasan en verde, y las verificaciones de cero comentarios, coverage, dependencias, secretos y mensaje de commit fallan cuando deben. Los snippets de fuerza de tests (branch coverage, mutmut, Stryker, Hypothesis y fast-check) se corrieron el 2026-11-28 sobre una función con un test débil: el branch coverage bajó de 100% con todas las líneas cubiertas, los mutantes sobrevivieron, y ambos desaparecieron cuando las aserciones fueron reales. El 2026-12-04 los snippets de React pasaron lint, formato y typecheck en Node 26.14.0 con `@types/node@26`, y el snippet de ty se corrió con ty 1.1.0: falla ante un tipo de retorno incorrecto, un argumento de tipo omitido y una división entre cero, y pasa con código limpio.
 
 ## Python
 
@@ -82,7 +82,7 @@ Setup. Nadie teclea una versión: `pnpm init` escribe el pin de pnpm y `pnpm run
 pnpm init
 pnpm runtime set node lts
 pnpm add react react-dom
-pnpm add -D typescript@6 vite @vitejs/plugin-react vitest @vitest/coverage-v8 jsdom @testing-library/react @testing-library/dom @types/react @types/react-dom @types/node@24 eslint typescript-eslint eslint-plugin-react-hooks prettier fast-check @fast-check/vitest @stryker-mutator/core @stryker-mutator/vitest-runner
+pnpm add -D typescript@6 vite @vitejs/plugin-react vitest @vitest/coverage-v8 jsdom @testing-library/react @testing-library/dom @types/react @types/react-dom @types/node@26 eslint typescript-eslint eslint-plugin-react-hooks prettier fast-check @fast-check/vitest @stryker-mutator/core @stryker-mutator/vitest-runner
 ```
 
 `package.json` (solo lo relevante; las versiones son las que escribieron las herramientas el día de la prueba)
@@ -97,10 +97,10 @@ pnpm add -D typescript@6 vite @vitejs/plugin-react vitest @vitest/coverage-v8 js
     "test": "vitest run --coverage"
   },
   "devEngines": {
-    "packageManager": { "name": "pnpm", "version": "12.14.0", "onFail": "download" },
-    "runtime": { "name": "node", "version": "24.22.0", "onFail": "download" }
+    "packageManager": { "name": "pnpm", "version": "12.26.0", "onFail": "download" },
+    "runtime": { "name": "node", "version": "26.14.0", "onFail": "download" }
   },
-  "packageManager": "pnpm@12.14.0"
+  "packageManager": "pnpm@12.26.0"
 }
 ```
 
@@ -214,8 +214,8 @@ export default defineConfig([
 
 - **pnpm, no npm.** pnpm fija su propia versión y la de Node en `package.json` y el lockfile, y las descarga si faltan; npm solo valida `devEngines`. `pnpm self-update` sube el pin de pnpm a la última.
 - **`noInlineConfig` es obligatorio.** Sin él, `/* eslint-disable */` apaga la propia `local/no-comments` y el gate no lo ve. Con él, ESLint ignora la directiva, la reporta y `--max-warnings 0` falla.
-- **TypeScript 6, no 7.** El 2026-10-20 `typescript-eslint` 8.72.0 sigue exigiendo `typescript <6.1.0`. Cuando soporte el 7, se sube.
-- **Hace falta `@types/node`.** `vitest/config` referencia tipos de Node y `tsc` falla sin ellos. Su major debe ser el del pin de Node. Node 26 pasa a ser la LTS activa el 2026-10-28: desde ese día `pnpm runtime set node lts` escribe 26, y `@types/node@26` va en el mismo commit.
+- **TypeScript 6, no 7.** El 2026-12-04 `typescript-eslint` 8.74.0 sigue exigiendo `typescript <6.1.0`. Cuando soporte el 7, se sube.
+- **Hace falta `@types/node`.** `vitest/config` referencia tipos de Node y `tsc` falla sin ellos. Su major debe ser el del pin de Node: cuando `pnpm runtime set node lts` escribe un major nuevo, el `@types/node` que le corresponde va en el mismo commit.
 - **`pnpm audit --audit-level high`** es el gate de dependencias: falla ante avisos de severidad alta y crítica.
 - **Las defensas de supply chain están activas.** Desde pnpm 11, `minimumReleaseAge` (un día) salta las versiones publicadas en las últimas 24 horas y `blockExoticSubdeps` rechaza dependencias transitivas desde git o URLs de tarball. El 2026-10-20 `pnpm add` resolvió `typescript-eslint` 8.71.2, no la 8.72.0 publicada el día anterior: es la defensa funcionando, no un lockfile viejo.
 - **Testing Library necesita `tests/setup.ts`.** Sin globals no limpia entre tests y el segundo falla con "Found multiple elements".
