@@ -35,7 +35,7 @@ if [ -f pnpm-lock.yaml ]; then
   pnpm audit --audit-level high
 fi
 
-uvx --python 3.14 pre-commit run secrets --all-files --hook-stage manual
+uvx --python 3.15 pre-commit run secrets --all-files --hook-stage manual
 ```
 
 El host solo necesita `curl`, `git` y un shell: `uv` descarga el Python de `.python-version`, y pnpm se descarga a sí mismo y a Node desde `package.json`. El script no lleva versiones propias.

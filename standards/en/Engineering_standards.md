@@ -8,7 +8,7 @@ Commit the lockfile and install with `--locked` / `--frozen-lockfile`; add depen
 
 ## Versions
 Always LTS or the latest stable release, never experimental versions (alpha, beta, RC, nightly) unless the user explicitly asks for them.
-- **Python:** 3.14 pinned, not a range. A new minor is adopted once the gate tools support it.
+- **Python:** 3.15 pinned, not a range. A new minor is adopted once the gate tools support it.
 - **Node:** the active LTS; never an odd-numbered major, which never reaches LTS.
 - **pnpm:** the latest stable (`pnpm self-update`).
 - **Libraries and hooks:** resolved by the tool (`uv add`, `pnpm add`, `pre-commit autoupdate`), never hand-written versions.
@@ -27,7 +27,7 @@ Always LTS or the latest stable release, never experimental versions (alpha, bet
 | 5   | Tests and coverage | Regressions and tests that pass without proving anything | `uv run pytest -n auto -m "not slow and not e2e" --cov=src`                | `pnpm test` (Vitest with coverage)        |
 | 6   | Comments           | Comments and suppressions in the code                    | `tests/test_no_comments.py`                                                | ESLint rule `local/no-comments`           |
 | 7   | Dependencies       | Dependencies with known vulnerabilities                  | `uv audit --locked --preview-features audit-command`                       | `pnpm audit --audit-level high`           |
-| 8   | Secrets            | Credentials committed to the history                     | `uvx --python 3.14 pre-commit run secrets --all-files --hook-stage manual` | same                                      |
+| 8   | Secrets            | Credentials committed to the history                     | `uvx --python 3.15 pre-commit run secrets --all-files --hook-stage manual` | same                                      |
 
 ## Coverage
 - The floor is declared **only in the tool config**, never in the pipeline.

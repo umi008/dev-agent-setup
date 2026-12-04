@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Orders API on Python 3.14. Full standard: `Engineering_standards.md`.
+Orders API on Python 3.15. Full standard: `Engineering_standards.md`.
 
 ## Commands
 - Install: `uv sync --locked`
@@ -10,7 +10,7 @@ Orders API on Python 3.14. Full standard: `Engineering_standards.md`.
   3. `uv run ty check src`
   4. `uv run pytest -n auto -m "not slow and not e2e" --cov=src`
   5. `uv audit --locked --preview-features audit-command`
-  6. `uvx --python 3.14 pre-commit run secrets --all-files --hook-stage manual`
+  6. `uvx --python 3.15 pre-commit run secrets --all-files --hook-stage manual`
 - In a Node/React project: `pnpm install --frozen-lockfile`, then `pnpm lint`, `pnpm format:check`, `pnpm typecheck`, `pnpm test`, `pnpm audit --audit-level high` and the same secrets command.
 - Before saying "green", run the gates and show their output.
 

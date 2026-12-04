@@ -1,12 +1,12 @@
 # Reference config
 
-Every snippet was tested on 2026-10-14 and again on 2026-10-20 in minimal projects (Python, and React with Vite): the gates pass green, and the zero-comments, coverage, dependency, secrets and commit-message checks fail when they should. The test-strength snippets (branch coverage, mutmut, Stryker, Hypothesis and fast-check) were run on 2026-11-28 against a function with a weak test: branch coverage dropped below 100% with every line covered, the mutants survived, and both disappeared once the assertions were real. On 2026-12-04 the React snippets passed lint, format and typecheck on Node 26.14.0 with `@types/node@26`, and the ty snippet was run with ty 1.1.0: it fails on a wrong return type, an omitted type argument and a division by zero, and passes on clean code.
+Every snippet was tested on 2026-10-14 and again on 2026-10-20 in minimal projects (Python, and React with Vite): the gates pass green, and the zero-comments, coverage, dependency, secrets and commit-message checks fail when they should. The test-strength snippets (branch coverage, mutmut, Stryker, Hypothesis and fast-check) were run on 2026-11-28 against a function with a weak test: branch coverage dropped below 100% with every line covered, the mutants survived, and both disappeared once the assertions were real. On 2026-12-04 the React snippets passed lint, format and typecheck on Node 26.14.0 with `@types/node@26`, the Python snippets and hooks passed on Python 3.15.2, and the ty snippet was run with ty 1.1.0: it fails on a wrong return type, an omitted type argument and a division by zero, and passes on clean code.
 
 ## Python
 
 `.python-version`
 ```
-3.14
+3.15
 ```
 
 `pyproject.toml`
@@ -15,7 +15,7 @@ Every snippet was tested on 2026-10-14 and again on 2026-10-20 in minimal projec
 name = "my-service"
 version = "0.1.0"
 description = "What the service does, in one line"
-requires-python = "==3.14.*"
+requires-python = "==3.15.*"
 dependencies = []
 
 [dependency-groups]
@@ -65,7 +65,7 @@ def test_no_comments() -> None:
     assert not offenders, offenders
 ```
 
-`requires-python` is `==3.14.*`, not `>=3.14`: a range would contradict the pin.
+`requires-python` is `==3.15.*`, not `>=3.15`: a range would contradict the pin.
 
 First use: `uv lock && uv sync --locked`. Then, the gates from the table.
 
@@ -266,7 +266,7 @@ For Node, replace the ruff block with local hooks and keep the rest:
         pass_filenames: false
 ```
 
-Install: `uvx --python 3.14 pre-commit autoupdate && uvx --python 3.14 pre-commit install`. The hooks need uv, also in Node projects.
+Install: `uvx --python 3.15 pre-commit autoupdate && uvx --python 3.15 pre-commit install`. The hooks need uv, also in Node projects.
 
 - **Commit messages.** `commitizen` runs on the `commit-msg` hook and rejects any message outside Conventional Commits; `default_install_hook_types` makes `pre-commit install` set up that hook too, and `default_stages` keeps the other hooks from running a second time on it. It is a hook, not a CI gate: which commits to check depends on each host.
 

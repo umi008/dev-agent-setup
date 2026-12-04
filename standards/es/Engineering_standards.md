@@ -8,7 +8,7 @@ Lockfile commiteado e instalación con `--locked` / `--frozen-lockfile`; depende
 
 ## Versiones
 Siempre LTS o la última estable, nunca versiones experimentales (alpha, beta, RC, nightly) a menos que el usuario lo pida explícitamente.
-- **Python:** 3.14 fijo, no un rango. Un minor nuevo se adopta cuando las herramientas de los gates lo soportan.
+- **Python:** 3.15 fijo, no un rango. Un minor nuevo se adopta cuando las herramientas de los gates lo soportan.
 - **Node:** la LTS activa; nunca un major impar, que no llega a LTS.
 - **pnpm:** la última estable (`pnpm self-update`).
 - **Librerías y hooks:** las resuelve el gestor (`uv add`, `pnpm add`, `pre-commit autoupdate`), nunca versiones escritas a mano.
@@ -27,7 +27,7 @@ Siempre LTS o la última estable, nunca versiones experimentales (alpha, beta, R
 | 5   | Tests y coverage   | Regresiones y tests que pasan sin probar nada             | `uv run pytest -n auto -m "not slow and not e2e" --cov=src`                | `pnpm test` (Vitest con coverage)         |
 | 6   | Comentarios        | Comentarios y supresiones en el código                    | `tests/test_sin_comentarios.py`                                            | regla ESLint `local/no-comments`          |
 | 7   | Dependencias       | Dependencias con vulnerabilidades conocidas               | `uv audit --locked --preview-features audit-command`                       | `pnpm audit --audit-level high`           |
-| 8   | Secretos           | Credenciales commiteadas en el historial                  | `uvx --python 3.14 pre-commit run secrets --all-files --hook-stage manual` | igual                                     |
+| 8   | Secretos           | Credenciales commiteadas en el historial                  | `uvx --python 3.15 pre-commit run secrets --all-files --hook-stage manual` | igual                                     |
 
 ## Coverage
 - El piso se declara **solo en la config de la herramienta**, nunca en el pipeline.

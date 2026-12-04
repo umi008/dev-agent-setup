@@ -1,12 +1,12 @@
 # Config de referencia
 
-Cada snippet se probó el 2026-10-14 y de nuevo el 2026-10-20 en proyectos mínimos (Python, y React con Vite): los gates pasan en verde, y las verificaciones de cero comentarios, coverage, dependencias, secretos y mensaje de commit fallan cuando deben. Los snippets de fuerza de tests (branch coverage, mutmut, Stryker, Hypothesis y fast-check) se corrieron el 2026-11-28 sobre una función con un test débil: el branch coverage bajó de 100% con todas las líneas cubiertas, los mutantes sobrevivieron, y ambos desaparecieron cuando las aserciones fueron reales. El 2026-12-04 los snippets de React pasaron lint, formato y typecheck en Node 26.14.0 con `@types/node@26`, y el snippet de ty se corrió con ty 1.1.0: falla ante un tipo de retorno incorrecto, un argumento de tipo omitido y una división entre cero, y pasa con código limpio.
+Cada snippet se probó el 2026-10-14 y de nuevo el 2026-10-20 en proyectos mínimos (Python, y React con Vite): los gates pasan en verde, y las verificaciones de cero comentarios, coverage, dependencias, secretos y mensaje de commit fallan cuando deben. Los snippets de fuerza de tests (branch coverage, mutmut, Stryker, Hypothesis y fast-check) se corrieron el 2026-11-28 sobre una función con un test débil: el branch coverage bajó de 100% con todas las líneas cubiertas, los mutantes sobrevivieron, y ambos desaparecieron cuando las aserciones fueron reales. El 2026-12-04 los snippets de React pasaron lint, formato y typecheck en Node 26.14.0 con `@types/node@26`, los snippets de Python y los hooks pasaron en Python 3.15.2, y el snippet de ty se corrió con ty 1.1.0: falla ante un tipo de retorno incorrecto, un argumento de tipo omitido y una división entre cero, y pasa con código limpio.
 
 ## Python
 
 `.python-version`
 ```
-3.14
+3.15
 ```
 
 `pyproject.toml`
@@ -15,7 +15,7 @@ Cada snippet se probó el 2026-10-14 y de nuevo el 2026-10-20 en proyectos míni
 name = "mi-servicio"
 version = "0.1.0"
 description = "Qué hace el servicio, en una línea"
-requires-python = "==3.14.*"
+requires-python = "==3.15.*"
 dependencies = []
 
 [dependency-groups]
@@ -65,7 +65,7 @@ def test_sin_comentarios() -> None:
     assert not offenders, offenders
 ```
 
-`requires-python` es `==3.14.*`, no `>=3.14`: un rango contradiría el pin.
+`requires-python` es `==3.15.*`, no `>=3.15`: un rango contradiría el pin.
 
 Primer uso: `uv lock && uv sync --locked`. Después, los gates de la tabla.
 
@@ -266,7 +266,7 @@ Para Node, se cambia el bloque de ruff por hooks locales y se conserva el resto:
         pass_filenames: false
 ```
 
-Instalar: `uvx --python 3.14 pre-commit autoupdate && uvx --python 3.14 pre-commit install`. Los hooks necesitan uv, también en proyectos Node.
+Instalar: `uvx --python 3.15 pre-commit autoupdate && uvx --python 3.15 pre-commit install`. Los hooks necesitan uv, también en proyectos Node.
 
 - **Mensajes de commit.** `commitizen` corre en el hook `commit-msg` y rechaza cualquier mensaje fuera de Conventional Commits; `default_install_hook_types` hace que `pre-commit install` instale también ese hook, y `default_stages` evita que los demás hooks corran una segunda vez en él. Es un hook, no un gate de CI: qué commits verificar depende de cada host.
 

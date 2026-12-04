@@ -34,7 +34,7 @@ Vercel).
 - **Docs mínimas:** `README.md`, `AGENTS.md` y ADR cortos. Un dato, un dueño.
 - **Versiones estables:** LTS o la última estable; experimental solo si lo pides.
 
-Stacks: Python 3.14 con [uv](https://docs.astral.sh/uv/), y Node/React con
+Stacks: Python 3.15 con [uv](https://docs.astral.sh/uv/), y Node/React con
 [pnpm](https://pnpm.io/).
 
 ## Uso

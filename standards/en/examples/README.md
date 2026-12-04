@@ -3,7 +3,7 @@
 Orders API: creates, queries and cancels orders.
 
 ## Requirements
-Python 3.14 and [uv](https://docs.astral.sh/uv/).
+Python 3.15 and [uv](https://docs.astral.sh/uv/).
 
 ## Install
 ```bash

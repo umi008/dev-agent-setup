@@ -32,7 +32,7 @@ Vercel).
 - **Minimal docs:** `README.md`, `AGENTS.md` and short ADRs. One fact, one owner.
 - **Stable versions:** LTS or latest stable; experimental only when you ask for it.
 
-Stacks: Python 3.14 with [uv](https://docs.astral.sh/uv/), and Node/React with
+Stacks: Python 3.15 with [uv](https://docs.astral.sh/uv/), and Node/React with
 [pnpm](https://pnpm.io/).
 
 ## Usage

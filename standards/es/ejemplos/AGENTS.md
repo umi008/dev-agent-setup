@@ -1,6 +1,6 @@
 # AGENTS.md
 
-API de pedidos en Python 3.14. Estándar completo: `Engineering_standards.md`.
+API de pedidos en Python 3.15. Estándar completo: `Engineering_standards.md`.
 
 ## Comandos
 - Instalar: `uv sync --locked`
@@ -10,7 +10,7 @@ API de pedidos en Python 3.14. Estándar completo: `Engineering_standards.md`.
   3. `uv run ty check src`
   4. `uv run pytest -n auto -m "not slow and not e2e" --cov=src`
   5. `uv audit --locked --preview-features audit-command`
-  6. `uvx --python 3.14 pre-commit run secrets --all-files --hook-stage manual`
+  6. `uvx --python 3.15 pre-commit run secrets --all-files --hook-stage manual`
 - En un proyecto Node/React: `pnpm install --frozen-lockfile`, luego `pnpm lint`, `pnpm format:check`, `pnpm typecheck`, `pnpm test`, `pnpm audit --audit-level high` y el mismo comando de secretos.
 - Antes de decir "verde", correr los gates y mostrar su salida.
 
