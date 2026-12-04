@@ -1,6 +1,6 @@
 # Skills
 
-Twenty-five agent skills, installed **globally** from their upstream repos with the
+Twenty-seven agent skills, installed **globally** from their upstream repos with the
 [`skills`](https://skills.sh) CLI. Nothing is vendored here: they stay upstream so
 `npx skills update -g` keeps them current.
 
@@ -45,7 +45,9 @@ npx skills add vercel-labs/agent-skills -g -a universal -a claude-code -y \
   -s web-design-guidelines
 
 npx skills add trailofbits/skills -g -a universal -a claude-code -y \
-  -s supply-chain-risk-auditor
+  -s supply-chain-risk-auditor \
+  -s modern-python \
+  -s property-based-testing
 
 npx skills add microsoft/playwright-cli -g -a universal -a claude-code -y \
   -s playwright-cli
@@ -93,7 +95,13 @@ npx skills update -g -y    # keep everything current
 | `vercel-react-best-practices` | vercel-labs/agent-skills | React and Next.js performance patterns: rendering, data fetching, bundle size. |
 | `web-design-guidelines` | vercel-labs/agent-skills | Reviewing UI code against web interface and accessibility guidelines. |
 | `supply-chain-risk-auditor` | trailofbits/skills | Supply-chain risk of the dependency tree: advisories, abandoned upstreams, install scripts. |
+| `modern-python` | trailofbits/skills | Setting up or migrating Python projects to uv, ruff and ty, the same stack the standard uses. |
+| `property-based-testing` | trailofbits/skills | Writing and debugging property tests (Hypothesis, fast-check) that cover a whole input domain. |
 | `playwright-cli` | microsoft/playwright-cli | Driving and verifying web apps in a browser through a CLI, cheaper in tokens than the Playwright MCP. |
+
+`mutation-testing` from the same repo is left out on purpose: it sets up mewt or muton campaigns, while
+the standard uses mutmut and Stryker. `modern-python` writes `requires-python` as a range; the standard
+pins one minor, and the standard wins.
 
 The four document skills are also published as the Claude Code plugin
 `document-skills@anthropic-agent-skills` (`/plugin install document-skills@anthropic-agent-skills`).
