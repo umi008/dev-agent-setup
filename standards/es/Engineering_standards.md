@@ -43,7 +43,7 @@ Siempre LTS o la última estable, nunca versiones experimentales (alpha, beta, R
 
 ## Tests
 - **Unit:** cada regla de negocio, rama y ruta de error, sin I/O.
-- **Integration:** solo el wiring real, marcado con `-m integration`.
+- **Integration:** cada endpoint, comando o job tiene al menos un test por su punto de entrada público, con una base de datos local real cuando usa una y solo los servicios de terceros simulados. Se marca con `-m integration`.
 - **E2E:** opcional, solo los flujos importantes.
 - **Herméticos y paralelos:** sin estado compartido, con `tmp_path`, puertos efímeros, cero red tras el sync y sin orden entre tests. Deben correr igual desde un clon limpio. En Python, `pytest-xdist` (`-n auto`) los corre en paralelo y `pytest-randomly` baraja su orden en cada corrida; Vitest ya corre los archivos de test en paralelo.
 - **Bug fix:** empieza con un test que reproduce el bug. Sin ese test, el fix está pospuesto.

@@ -43,7 +43,7 @@ Always LTS or the latest stable release, never experimental versions (alpha, bet
 
 ## Tests
 - **Unit:** every business rule, branch and error path, no I/O.
-- **Integration:** only the real wiring, marked with `-m integration`.
+- **Integration:** every endpoint, command or job gets at least one test through its public entry point, with a real local database when it uses one and only third-party services faked. Marked with `-m integration`.
 - **E2E:** optional, only the key flows.
 - **Hermetic and parallel:** no shared state; `tmp_path`, ephemeral ports, zero network after sync, no ordering between tests. They must run the same from a clean clone. In Python, `pytest-xdist` (`-n auto`) runs them in parallel and `pytest-randomly` shuffles their order on every run; Vitest already runs test files in parallel.
 - **Bug fix:** starts with a test that reproduces the bug. Without it, the fix is postponed.
