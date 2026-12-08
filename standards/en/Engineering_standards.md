@@ -35,6 +35,12 @@ Always LTS or the latest stable release, never experimental versions (alpha, bet
 - The threshold is 80% and counts branches, not just lines: `branch = true` with `fail_under = 80` in Python, and the 80 thresholds in the Vitest config, `branches` included. A test that runs every line but never takes the other side of an `if` does not reach it.
 - In brownfield the floor starts at the value measured today and only goes up. The gap against 80 is recorded as debt with a plan to close it.
 
+## Code shape
+- **Illegal states:** model data so an invalid combination does not type-check: one type per state, not flags and optional fields that can contradict each other.
+- **Deep modules:** one module, one small public interface. Callers never have to run its steps in the right order.
+- **One way, no leftovers:** a replacement migrates every caller and deletes the old code in the same pull request. If it cannot, stop and ask.
+- **Invariants:** where stored data changes, check what must always hold and raise if it does not. Never `assert`, which `python -O` removes.
+
 ## Tests
 - **Unit:** every business rule, branch and error path, no I/O.
 - **Integration:** only the real wiring, marked with `-m integration`.

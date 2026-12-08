@@ -35,6 +35,12 @@ Siempre LTS o la última estable, nunca versiones experimentales (alpha, beta, R
 - El umbral es 80% y cuenta ramas, no solo líneas: `branch = true` con `fail_under = 80` en Python, y los umbrales de 80 en la config de Vitest, `branches` incluido. Un test que ejecuta cada línea pero nunca toma el otro lado de un `if` no lo alcanza.
 - En brownfield el piso arranca en el valor medido hoy y solo sube. La brecha frente a 80 se registra como deuda con un plan de subida.
 
+## Forma del código
+- **Estados ilegales:** modela los datos para que una combinación inválida no pase el chequeo de tipos: un tipo por estado, no flags y campos opcionales que se puedan contradecir.
+- **Módulos profundos:** un módulo, una interfaz pública pequeña. Quien lo llama nunca tiene que ejecutar sus pasos en el orden correcto.
+- **Una forma, sin restos:** un reemplazo migra a todos los que llaman al código viejo y lo borra en el mismo pull request. Si no se puede, para y pregunta.
+- **Invariantes:** donde cambian datos guardados, verifica lo que siempre debe cumplirse y lanza un error si no se cumple. Nunca `assert`, que `python -O` elimina.
+
 ## Tests
 - **Unit:** cada regla de negocio, rama y ruta de error, sin I/O.
 - **Integration:** solo el wiring real, marcado con `-m integration`.
