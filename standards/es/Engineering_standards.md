@@ -24,10 +24,11 @@ Siempre LTS o la última estable, nunca versiones experimentales (alpha, beta, R
 | 2   | Lint               | Imports sin usar, nombres indefinidos, patrones inseguros | `uv run ruff check .`                                                      | `pnpm lint` (ESLint, `--max-warnings 0`)  |
 | 3   | Formato            | Estilo inconsistente; se verifica, no solo se aplica      | `uv run ruff format --check .`                                             | `pnpm format:check` (Prettier)            |
 | 4   | Tipos              | Tipos mal usados                                          | `uv run ty check src` (strict)                                             | `pnpm typecheck` (`tsc --noEmit`, strict) |
-| 5   | Tests y coverage   | Regresiones y tests que pasan sin probar nada             | `uv run pytest -n auto -m "not slow and not e2e" --cov=src`                | `pnpm test` (Vitest con coverage)         |
-| 6   | Comentarios        | Comentarios y supresiones en el código                    | `tests/test_sin_comentarios.py`                                            | regla ESLint `local/no-comments`          |
-| 7   | Dependencias       | Dependencias con vulnerabilidades conocidas               | `uv audit --locked --preview-features audit-command`                       | `pnpm audit --audit-level high`           |
-| 8   | Secretos           | Credenciales commiteadas en el historial                  | `uvx --python 3.15 pre-commit run secrets --all-files --hook-stage manual` | igual                                     |
+| 5   | Código muerto      | Código que nadie llama y un agente copiaría               | `uv run vulture src`                                                       | no se exige                               |
+| 6   | Tests y coverage   | Regresiones y tests que pasan sin probar nada             | `uv run pytest -n auto -m "not slow and not e2e" --cov=src`                | `pnpm test` (Vitest con coverage)         |
+| 7   | Comentarios        | Comentarios y supresiones en el código                    | `tests/test_sin_comentarios.py`                                            | regla ESLint `local/no-comments`          |
+| 8   | Dependencias       | Dependencias con vulnerabilidades conocidas               | `uv audit --locked --preview-features audit-command`                       | `pnpm audit --audit-level high`           |
+| 9   | Secretos           | Credenciales commiteadas en el historial                  | `uvx --python 3.15 pre-commit run secrets --all-files --hook-stage manual` | igual                                     |
 
 ## Coverage
 - El piso se declara **solo en la config de la herramienta**, nunca en el pipeline.
@@ -98,5 +99,5 @@ De más fuerte a más débil: **arquitectura** (el error es imposible por diseñ
 
 ## Adopción y auditoría
 - **Proyecto nuevo:** este documento vive en el repo desde el inicio, y los gates quedan en verde antes de escribir código de dominio.
-- **Repo existente:** se agrega este documento al repo y se le pide al agente que lo aplique. Primero una auditoría de solo lectura, donde cada `roto` lleva el comando y su salida real; no se arregla nada mientras se audita. Después, un retrofit con un commit por paso: reproducibilidad → lint, formato y hooks → tipos (`src/` primero) → tests y piso → limpieza de comentarios y supresiones → auditoría de dependencias → CI → estructura, docs y observabilidad.
+- **Repo existente:** se agrega este documento al repo y se le pide al agente que lo aplique. Primero una auditoría de solo lectura, donde cada `roto` lleva el comando y su salida real; no se arregla nada mientras se audita. Después, un retrofit con un commit por paso: reproducibilidad → lint, formato y hooks → tipos (`src/` primero) → tests y piso → limpieza de comentarios, supresiones y código muerto → auditoría de dependencias → CI → estructura, docs y observabilidad.
 - **Veredicto:** por área (reproducibilidad, gates, hooks y CI, estructura y docs, observabilidad, tests, entrega), cada una `verde`, `falta` o `roto`. Un gate que no pasa, no pasa.

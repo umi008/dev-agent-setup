@@ -1,6 +1,6 @@
 # Reference config
 
-Every snippet was tested on 2026-10-14 and again on 2026-10-20 in minimal projects (Python, and React with Vite): the gates pass green, and the zero-comments, coverage, dependency, secrets and commit-message checks fail when they should. The test-strength snippets (branch coverage, mutmut, Stryker, Hypothesis and fast-check) were run on 2026-11-28 against a function with a weak test: branch coverage dropped below 100% with every line covered, the mutants survived, and both disappeared once the assertions were real. On 2026-12-04 the React snippets passed lint, format and typecheck on Node 26.14.0 with `@types/node@26`, the Python snippets and hooks passed on Python 3.15.2, and the ty snippet was run with ty 1.1.0: it fails on a wrong return type, an omitted type argument and a division by zero, and passes on clean code.
+Every snippet was tested on 2026-10-14 and again on 2026-10-20 in minimal projects (Python, and React with Vite): the gates pass green, and the zero-comments, coverage, dependency, secrets and commit-message checks fail when they should. The test-strength snippets (branch coverage, mutmut, Stryker, Hypothesis and fast-check) were run on 2026-11-28 against a function with a weak test: branch coverage dropped below 100% with every line covered, the mutants survived, and both disappeared once the assertions were real. On 2026-12-04 the React snippets passed lint, format and typecheck on Node 26.14.0 with `@types/node@26`, the Python snippets and hooks passed on Python 3.15.2, and the ty snippet was run with ty 1.1.0: it fails on a wrong return type, an omitted type argument and a division by zero, and passes on clean code. On 2026-12-08 vulture 2.16 was run on Python 3.15.2: it fails on a function only its test calls and passes once it is deleted.
 
 ## Python
 
@@ -19,7 +19,7 @@ requires-python = "==3.15.*"
 dependencies = []
 
 [dependency-groups]
-dev = ["hypothesis", "mutmut", "pytest", "pytest-cov", "pytest-randomly", "pytest-xdist", "ruff", "ty"]
+dev = ["hypothesis", "mutmut", "pytest", "pytest-cov", "pytest-randomly", "pytest-xdist", "ruff", "ty", "vulture"]
 
 [tool.ruff]
 line-length = 100
@@ -73,6 +73,7 @@ First use: `uv lock && uv sync --locked`. Then, the gates from the table.
 - **Branch coverage lowers the number.** With `branch = true` the same `fail_under` also counts the branches not taken, so a project that was at 80% can drop on the first run. In brownfield, the floor starts at the new value.
 - **Mutation testing: `uv run mutmut run`, then `uv run mutmut results`** lists the surviving mutants and `uv run mutmut show <name>` prints the change that no test noticed. `mutmut run` exits 0 even with survivors, which is why it is a check before calling a change done and not a gate. It works on a copy in `mutants/`: that folder goes in `.gitignore`, and `testpaths = ["tests"]` keeps pytest from collecting the copied tests.
 - **Strict types are ty plus ruff.** ty has no `strict` switch: `all = "error"` turns on every rule, the opt-in ones included (`missing-type-argument`, `division-by-zero`, `possibly-missing-attribute`), and promotes warnings to errors. ty infers the types of unannotated functions instead of rejecting them, so ruff's `ANN` rules are the ones that require the annotations, as `strict` did in mypy. ty has no plugins: a project that depends on a mypy plugin (Django, the pydantic plugin) stays on mypy and writes it down as an exception.
+- **`vulture` scans `src` only.** Adding `tests` would hide code that only its own test uses. It does not see what a framework calls, such as a FastAPI route or a pydantic field: those go in `[tool.vulture]`, as `ignore_decorators = ["@router.*"]` and `ignore_names = ["total"]`. Nothing else goes there; dead code is deleted, and a whitelist that hides it is a suppression.
 - **`uv audit` is a uv preview.** `--preview-features audit-command` accepts it explicitly and silences the warning; `--locked` audits the committed lockfile. It fails on any known vulnerability, and `uv lock --upgrade-package <name>` moves the package to a fixed version.
 
 ## Frontend (Node / React)

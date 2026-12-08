@@ -24,10 +24,11 @@ Always LTS or the latest stable release, never experimental versions (alpha, bet
 | 2   | Lint               | Unused imports, undefined names, unsafe patterns         | `uv run ruff check .`                                                      | `pnpm lint` (ESLint, `--max-warnings 0`)  |
 | 3   | Format             | Inconsistent style; it is checked, not just applied      | `uv run ruff format --check .`                                             | `pnpm format:check` (Prettier)            |
 | 4   | Types              | Misused types                                            | `uv run ty check src` (strict)                                             | `pnpm typecheck` (`tsc --noEmit`, strict) |
-| 5   | Tests and coverage | Regressions and tests that pass without proving anything | `uv run pytest -n auto -m "not slow and not e2e" --cov=src`                | `pnpm test` (Vitest with coverage)        |
-| 6   | Comments           | Comments and suppressions in the code                    | `tests/test_no_comments.py`                                                | ESLint rule `local/no-comments`           |
-| 7   | Dependencies       | Dependencies with known vulnerabilities                  | `uv audit --locked --preview-features audit-command`                       | `pnpm audit --audit-level high`           |
-| 8   | Secrets            | Credentials committed to the history                     | `uvx --python 3.15 pre-commit run secrets --all-files --hook-stage manual` | same                                      |
+| 5   | Dead code          | Code that nothing calls and an agent would copy          | `uv run vulture src`                                                       | not required                              |
+| 6   | Tests and coverage | Regressions and tests that pass without proving anything | `uv run pytest -n auto -m "not slow and not e2e" --cov=src`                | `pnpm test` (Vitest with coverage)        |
+| 7   | Comments           | Comments and suppressions in the code                    | `tests/test_no_comments.py`                                                | ESLint rule `local/no-comments`           |
+| 8   | Dependencies       | Dependencies with known vulnerabilities                  | `uv audit --locked --preview-features audit-command`                       | `pnpm audit --audit-level high`           |
+| 9   | Secrets            | Credentials committed to the history                     | `uvx --python 3.15 pre-commit run secrets --all-files --hook-stage manual` | same                                      |
 
 ## Coverage
 - The floor is declared **only in the tool config**, never in the pipeline.
@@ -98,5 +99,5 @@ From strongest to weakest: **architecture** (the error is impossible by design) 
 
 ## Adoption and audit
 - **New project:** this document lives in the repo from the start, and the gates are green before any domain code is written.
-- **Existing repo:** add this document to the repo and ask the agent to apply it. First a read-only audit, where each `broken` comes with the command and its real output; nothing is fixed while auditing. Then a retrofit with one commit per step: reproducibility → lint, format and hooks → types (`src/` first) → tests and floor → comment and suppression cleanup → dependency audit → CI → structure, docs and observability.
+- **Existing repo:** add this document to the repo and ask the agent to apply it. First a read-only audit, where each `broken` comes with the command and its real output; nothing is fixed while auditing. Then a retrofit with one commit per step: reproducibility → lint, format and hooks → types (`src/` first) → tests and floor → comment, suppression and dead code cleanup → dependency audit → CI → structure, docs and observability.
 - **Verdict:** per area (reproducibility, gates, hooks and CI, structure and docs, observability, tests, delivery), each one `green`, `missing` or `broken`. A gate that does not pass, does not pass.

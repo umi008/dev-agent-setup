@@ -23,7 +23,7 @@ Vercel).
 ## De un vistazo
 
 - **Reproducible:** lockfile commiteado, instalación con `--locked`, runtime fijado.
-- **Con gates:** lint, formato, tipos strict, tests con piso de 80% de coverage de líneas y ramas, verificación de
+- **Con gates:** lint, formato, tipos strict, código muerto en Python, tests con piso de 80% de coverage de líneas y ramas, verificación de
   cero comentarios y auditoría de dependencias. Nada está «en verde» hasta correr los gates y mostrar su salida.
 - **Sin supresiones:** ni `noqa`, ni `type: ignore`, ni `eslint-disable`. Se arregla la causa, o se
   detiene y pregunta.

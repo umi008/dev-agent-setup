@@ -1,6 +1,6 @@
 # Config de referencia
 
-Cada snippet se probó el 2026-10-14 y de nuevo el 2026-10-20 en proyectos mínimos (Python, y React con Vite): los gates pasan en verde, y las verificaciones de cero comentarios, coverage, dependencias, secretos y mensaje de commit fallan cuando deben. Los snippets de fuerza de tests (branch coverage, mutmut, Stryker, Hypothesis y fast-check) se corrieron el 2026-11-28 sobre una función con un test débil: el branch coverage bajó de 100% con todas las líneas cubiertas, los mutantes sobrevivieron, y ambos desaparecieron cuando las aserciones fueron reales. El 2026-12-04 los snippets de React pasaron lint, formato y typecheck en Node 26.14.0 con `@types/node@26`, los snippets de Python y los hooks pasaron en Python 3.15.2, y el snippet de ty se corrió con ty 1.1.0: falla ante un tipo de retorno incorrecto, un argumento de tipo omitido y una división entre cero, y pasa con código limpio.
+Cada snippet se probó el 2026-10-14 y de nuevo el 2026-10-20 en proyectos mínimos (Python, y React con Vite): los gates pasan en verde, y las verificaciones de cero comentarios, coverage, dependencias, secretos y mensaje de commit fallan cuando deben. Los snippets de fuerza de tests (branch coverage, mutmut, Stryker, Hypothesis y fast-check) se corrieron el 2026-11-28 sobre una función con un test débil: el branch coverage bajó de 100% con todas las líneas cubiertas, los mutantes sobrevivieron, y ambos desaparecieron cuando las aserciones fueron reales. El 2026-12-04 los snippets de React pasaron lint, formato y typecheck en Node 26.14.0 con `@types/node@26`, los snippets de Python y los hooks pasaron en Python 3.15.2, y el snippet de ty se corrió con ty 1.1.0: falla ante un tipo de retorno incorrecto, un argumento de tipo omitido y una división entre cero, y pasa con código limpio. El 2026-12-08 vulture 2.16 se corrió en Python 3.15.2: falla ante una función que solo llama su test y pasa cuando se borra.
 
 ## Python
 
@@ -19,7 +19,7 @@ requires-python = "==3.15.*"
 dependencies = []
 
 [dependency-groups]
-dev = ["hypothesis", "mutmut", "pytest", "pytest-cov", "pytest-randomly", "pytest-xdist", "ruff", "ty"]
+dev = ["hypothesis", "mutmut", "pytest", "pytest-cov", "pytest-randomly", "pytest-xdist", "ruff", "ty", "vulture"]
 
 [tool.ruff]
 line-length = 100
@@ -73,6 +73,7 @@ Primer uso: `uv lock && uv sync --locked`. Después, los gates de la tabla.
 - **El branch coverage baja el número.** Con `branch = true` el mismo `fail_under` cuenta también las ramas no tomadas, así que un proyecto que estaba en 80% puede bajar en la primera corrida. En brownfield, el piso arranca en el valor nuevo.
 - **Mutation testing: `uv run mutmut run`, y después `uv run mutmut results`** lista los mutantes que sobreviven y `uv run mutmut show <nombre>` imprime el cambio que ningún test notó. `mutmut run` sale con 0 aunque haya sobrevivientes, por eso es una verificación antes de dar un cambio por hecho y no un gate. Trabaja sobre una copia en `mutants/`: esa carpeta va en `.gitignore`, y `testpaths = ["tests"]` evita que pytest recoja los tests copiados.
 - **Los tipos strict son ty más ruff.** ty no tiene un interruptor `strict`: `all = "error"` enciende todas las reglas, incluidas las opcionales (`missing-type-argument`, `division-by-zero`, `possibly-missing-attribute`), y sube los avisos a errores. ty infiere los tipos de las funciones sin anotar en vez de rechazarlas, así que las reglas `ANN` de ruff son las que exigen las anotaciones, como hacía `strict` en mypy. ty no tiene plugins: un proyecto que depende de un plugin de mypy (Django, el plugin de pydantic) se queda en mypy y lo deja escrito como excepción.
+- **`vulture` revisa solo `src`.** Agregar `tests` escondería el código que solo usa su propio test. No ve lo que llama un framework, como una ruta de FastAPI o un campo de pydantic: eso va en `[tool.vulture]`, como `ignore_decorators = ["@router.*"]` e `ignore_names = ["total"]`. Nada más va ahí; el código muerto se borra, y una whitelist que lo esconde es una supresión.
 - **`uv audit` es una preview de uv.** `--preview-features audit-command` la acepta de forma explícita y silencia el aviso; `--locked` audita el lockfile commiteado. Falla ante cualquier vulnerabilidad conocida, y `uv lock --upgrade-package <nombre>` lleva el paquete a una versión corregida.
 
 ## Frontend (Node / React)

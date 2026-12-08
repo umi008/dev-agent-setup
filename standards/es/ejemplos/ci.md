@@ -2,7 +2,7 @@
 
 La regla está en el estándar (Estructura): en cada push y pull request, los mismos gates en el mismo orden. Esta es una forma de cumplirla en cualquier host: el host corre un script y el script corre los gates.
 
-El script se corrió primero en un contenedor Ubuntu limpio con solo `curl` y `git`. Esta versión se volvió a correr el 2026-10-20 contra proyectos mínimos de Python y React: los dos pasan, uno con un secreto commiteado falla en el último paso, y una dependencia vulnerable hace fallar la auditoría. Los snippets de cada host se validaron contra su documentación y se parsearon, pero no se corrieron en los hosts.
+El script se corrió primero en un contenedor Ubuntu limpio con solo `curl` y `git`. Esta versión se volvió a correr el 2026-10-20 contra proyectos mínimos de Python y React: los dos pasan, uno con un secreto commiteado falla en el último paso, y una dependencia vulnerable hace fallar la auditoría. El paso de `vulture` se agregó el 2026-12-08 y se corrió por separado. Los snippets de cada host se validaron contra su documentación y se parsearon, pero no se corrieron en los hosts.
 
 ## `scripts/ci.sh`
 
@@ -21,6 +21,7 @@ if [ -f uv.lock ]; then
   uv run ruff check .
   uv run ruff format --check .
   uv run ty check src
+  uv run vulture src
   uv run pytest -n auto -m "not slow and not e2e" --cov=src
   uv audit --locked --preview-features audit-command
 fi
