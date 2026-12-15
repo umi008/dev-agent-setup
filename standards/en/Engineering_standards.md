@@ -51,7 +51,7 @@ Always LTS or the latest stable release, never experimental versions (alpha, bet
 - **Test strength:** coverage shows that the code ran, not that a test would notice it breaking. Before a change is called done, mutation testing runs on the code it touched (`uv run mutmut run`, `pnpm exec stryker run`), and each surviving mutant gets the missing assertion or a reason in the pull request. It is not a CI gate: it costs one test run per mutant.
 - **Properties:** parsers, serialization, calculations and validation get, besides examples, a property test that states an invariant (`parse(dump(x)) == x`, a discount never raises the price): Hypothesis in Python, `@fast-check/vitest` in Node. The minimal counterexample it prints becomes a fixed example test.
 - **Rewrites and migrations:** proven by differential, not by reading. The old implementation stays as the oracle, both receive the same inputs and the outputs must match exactly; a difference is a bug until it is explained. An updated snapshot is reviewed like code: regenerating it to turn green is weakening a test.
-- **Done means seen working:** green tests are necessary, not sufficient. A UI change is checked in a real browser (`playwright-cli`), and a CLI or API change is run once end to end, before it is called done.
+- **Done means seen working:** green tests are necessary, not sufficient. A UI change is checked in a real browser (`playwright-cli`), and a CLI or API change is run once end to end, before it is called done. The evidence is chosen before the fix: what would convince a reviewer (a recording of the flow, a trace, the command and its output), and the agent delivers that artifact. "Tests passed" is not evidence.
 
 ## Structure
 - **Common root:** `README.md`, `AGENTS.md`, `.pre-commit-config.yaml`, pipeline, `.gitignore`, manifest with lockfile and pinned runtime.
@@ -72,7 +72,7 @@ Goal: reconstruct an incident from a single id.
 ## Documentation
 Minimal: an agent reads the code directly, so the documentation does not repeat it.
 - **`README.md`:** what it is, how to install, run and test.
-- **`AGENTS.md`:** real structure, per-folder convention and the code rules for agents. Short (under about 1k tokens, pointers rather than prose) and pruned with each new model: smarter models need fewer instructions.
+- **`AGENTS.md`:** real structure, per-folder convention and the code rules for agents. Short (under about 1k tokens, pointers rather than prose) and pruned with each new model: smarter models need fewer instructions. A rule stays only if it earns its place: run a few representative tasks with it and without it; if the result does not change, delete it or turn it into a check.
 - **Public API:** one-line docstring in Python and JSDoc in TS. It is the only comment allowed.
 - **ADR (Architecture Decision Record, in `docs/decisions.md`):** only for structural or hard-to-reverse decisions. Short: context, decision and rejected alternatives. They are not rewritten: a new one supersedes the old one.
 - **One fact, one owner:** if a table lives in two files, it drifts.
@@ -101,7 +101,7 @@ Not required from day one. Each practice is adopted when its condition holds, an
 **Report the blocker. Never weaken anything silently.**
 
 ## Enforcement ladder
-From strongest to weakest: **architecture** (the error is impossible by design) > **lint, types and tests** (the gate fails) > **rules and skills** (an agent can ignore them) > **human review** (last resort). A mistake the agent makes once becomes a line in `AGENTS.md`. If it is corrected twice, climb one rung: write the guard, watch it fail (RED), fix the cause and clean up the existing instances until it passes.
+From strongest to weakest: **architecture** (the error is impossible by design) > **lint, types and tests** (the gate fails) > **rules and skills** (an agent can ignore them) > **human review** (last resort). When an agent gets something wrong, first find the file it copied and fix that example; a new rule comes only if the code was not the cause. A mistake the agent makes once becomes a line in `AGENTS.md`. If it is corrected twice, climb one rung: write the guard, watch it fail (RED), fix the cause and clean up the existing instances until it passes.
 
 ## Adoption and audit
 - **New project:** this document lives in the repo from the start, and the gates are green before any domain code is written.

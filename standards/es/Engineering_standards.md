@@ -51,7 +51,7 @@ Siempre LTS o la última estable, nunca versiones experimentales (alpha, beta, R
 - **Fuerza de los tests:** el coverage muestra que el código corrió, no que un test notaría si se rompe. Antes de dar un cambio por hecho, el mutation testing corre sobre el código que tocó (`uv run mutmut run`, `pnpm exec stryker run`), y cada mutante que sobrevive recibe la aserción que falta o una razón en el pull request. No es un gate de CI: cuesta una corrida de tests por mutante.
 - **Propiedades:** parsers, serialización, cálculos y validación llevan, además de ejemplos, un test de propiedad que enuncia un invariante (`parse(dump(x)) == x`, un descuento nunca sube el precio): Hypothesis en Python, `@fast-check/vitest` en Node. El contraejemplo mínimo que imprime se vuelve un test de ejemplo fijo.
 - **Reescrituras y migraciones:** se prueban por diferencial, no leyendo. La implementación vieja queda como oráculo, las dos reciben las mismas entradas y las salidas deben coincidir exactamente; una diferencia es un bug hasta que se explica. Un snapshot actualizado se revisa como código: regenerarlo para ponerlo en verde es debilitar un test.
-- **Hecho es visto funcionando:** los tests en verde son necesarios, no suficientes. Un cambio de UI se revisa en un navegador real (`playwright-cli`), y un cambio de CLI o API se corre una vez de punta a punta, antes de darlo por hecho.
+- **Hecho es visto funcionando:** los tests en verde son necesarios, no suficientes. Un cambio de UI se revisa en un navegador real (`playwright-cli`), y un cambio de CLI o API se corre una vez de punta a punta, antes de darlo por hecho. La evidencia se decide antes del fix: lo que convencería a quien revisa (una grabación del flujo, un trace, el comando y su salida), y el agente entrega ese artefacto. "Los tests pasaron" no es evidencia.
 
 ## Estructura
 - **Raíz común:** `README.md`, `AGENTS.md`, `.pre-commit-config.yaml`, pipeline, `.gitignore`, manifiesto con lockfile y runtime pineado.
@@ -72,7 +72,7 @@ Objetivo: reconstruir un incidente con un solo id.
 ## Documentación
 Mínima: un agente lee el código directamente, así que la documentación no lo repite.
 - **`README.md`:** qué es, cómo instalar, correr y testear.
-- **`AGENTS.md`:** estructura real, convención por carpeta y las reglas de código para agentes. Corto (menos de unos 1k tokens, punteros en vez de prosa) y se recorta con cada modelo nuevo: los modelos más capaces necesitan menos instrucciones.
+- **`AGENTS.md`:** estructura real, convención por carpeta y las reglas de código para agentes. Corto (menos de unos 1k tokens, punteros en vez de prosa) y se recorta con cada modelo nuevo: los modelos más capaces necesitan menos instrucciones. Una regla se queda solo si se gana el lugar: se corren unas tareas representativas con ella y sin ella; si el resultado no cambia, se borra o se vuelve un check.
 - **API pública:** docstring de una línea en Python y JSDoc en TS. Es el único comentario permitido.
 - **ADR (Architecture Decision Record, en `docs/decisiones.md`):** solo para decisiones estructurales o difíciles de revertir. Cortos: contexto, decisión y alternativas descartadas. No se reescriben: uno nuevo supersede al viejo.
 - **Un dato, un dueño:** si una tabla vive en dos archivos, diverge.
@@ -101,7 +101,7 @@ No se exige desde el día uno. Cada práctica se adopta cuando se cumple su cond
 **Se reporta el bloqueo. Nunca se debilita en silencio.**
 
 ## Escala de enforcement
-De más fuerte a más débil: **arquitectura** (el error es imposible por diseño) > **lint, tipos y tests** (el gate falla) > **reglas y skills** (un agente puede ignorarlas) > **revisión humana** (último recurso). Un error que el agente comete una vez se vuelve una línea en `AGENTS.md`. Si se corrige dos veces, se sube un peldaño: se escribe el guard, se ve fallar (RED), se arregla la causa y se limpian las instancias hasta que pase.
+De más fuerte a más débil: **arquitectura** (el error es imposible por diseño) > **lint, tipos y tests** (el gate falla) > **reglas y skills** (un agente puede ignorarlas) > **revisión humana** (último recurso). Cuando un agente se equivoca, primero se busca el archivo que copió y se arregla ese ejemplo; una regla nueva solo entra si la causa no estaba en el código. Un error que el agente comete una vez se vuelve una línea en `AGENTS.md`. Si se corrige dos veces, se sube un peldaño: se escribe el guard, se ve fallar (RED), se arregla la causa y se limpian las instancias hasta que pase.
 
 ## Adopción y auditoría
 - **Proyecto nuevo:** este documento vive en el repo desde el inicio, y los gates quedan en verde antes de escribir código de dominio.
