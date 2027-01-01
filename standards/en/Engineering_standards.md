@@ -29,6 +29,7 @@ Always LTS or the latest stable release, never experimental versions (alpha, bet
 | 7   | Comments           | Comments and suppressions in the code                    | `tests/test_no_comments.py`                                                | ESLint rule `local/no-comments`           |
 | 8   | Dependencies       | Dependencies with known vulnerabilities                  | `uv audit --locked --preview-features audit-command`                       | `pnpm audit --audit-level high`           |
 | 9   | Secrets            | Credentials committed to the history                     | `uvx --python 3.15 pre-commit run secrets --all-files --hook-stage manual` | same                                      |
+| 10  | Weakened checks    | Skipped or deleted tests, lowered thresholds             | `sh scripts/no-weakening.sh`                                               | same                                      |
 
 ## Coverage
 - The floor is declared **only in the tool config**, never in the pipeline.

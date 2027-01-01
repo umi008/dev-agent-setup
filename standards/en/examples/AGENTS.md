@@ -12,7 +12,8 @@ Orders API on Python 3.15. Full standard: `Engineering_standards.md`.
   5. `uv run pytest -n auto -m "not slow and not e2e" --cov=src`
   6. `uv audit --locked --preview-features audit-command`
   7. `uvx --python 3.15 pre-commit run secrets --all-files --hook-stage manual`
-- In a Node/React project: `pnpm install --frozen-lockfile`, then `pnpm lint`, `pnpm format:check`, `pnpm typecheck`, `pnpm test`, `pnpm audit --audit-level high` and the same secrets command.
+  8. `sh scripts/no-weakening.sh`
+- In a Node/React project: `pnpm install --frozen-lockfile`, then `pnpm lint`, `pnpm format:check`, `pnpm typecheck`, `pnpm test`, `pnpm audit --audit-level high` and the same last two commands.
 - Before saying "green", run the gates and show their output.
 
 ## Structure

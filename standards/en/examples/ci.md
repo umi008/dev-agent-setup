@@ -37,6 +37,7 @@ if [ -f pnpm-lock.yaml ]; then
 fi
 
 uvx --python 3.15 pre-commit run secrets --all-files --hook-stage manual
+sh scripts/no-weakening.sh
 ```
 
 The host needs only `curl`, `git` and a shell: `uv` downloads the Python from `.python-version`, and pnpm downloads itself and Node from `package.json`. The script has no versions of its own.
@@ -44,6 +45,72 @@ The host needs only `curl`, `git` and a shell: `uv` downloads the Python from `.
 - **`SHELL=/bin/bash`:** the pnpm installer aborts with `ERR_PNPM_UNKNOWN_SHELL` when `SHELL` is unset, as it is in a clean container.
 - **Full clone:** the secrets gate scans the history, so the checkout cannot be shallow.
 - **The audit needs the network.** `uv audit` and `pnpm audit` query advisory databases; they run after the tests, which stay offline.
+
+## `scripts/no-weakening.sh`
+
+It compares the branch with `origin/main` and fails on an added skip, only or expected-failure marker, on fewer tests than before and on a lower coverage threshold. On a push to `main` it compares with the previous commit, so a direct push of several commits is only checked against the last one. Another base goes as the first argument.
+
+```sh
+#!/bin/sh
+set -eu
+
+ref="${1:-origin/main}"
+if ! git rev-parse -q --verify "$ref^{commit}" >/dev/null || git merge-base --is-ancestor HEAD "$ref"; then
+  ref="HEAD^"
+fi
+git rev-parse -q --verify "$ref^{commit}" >/dev/null || exit 0
+base=$(git merge-base "$ref" HEAD)
+failed=0
+
+report() {
+  echo "weakened check: $1"
+  failed=1
+}
+
+in_tests() {
+  "$@" -- 'tests/' ':(glob)**/test_*.py' ':(glob)**/*.test.*' ':(glob)**/*.spec.*'
+}
+
+count_tests() {
+  in_tests git grep -hE '^[[:space:]]*((async )?def test_|(test|it)(\.[a-z]+)*\()' "$1" | wc -l
+}
+
+threshold() {
+  git show "$1:$2" 2>/dev/null | grep -oE "$3[\"']?[[:space:]]*[:=][[:space:]]*[0-9.]+" | head -n 1 | grep -oE '[0-9.]+$' || true
+}
+
+skips=$(in_tests git diff -U0 "$base" HEAD | grep -E '^\+([^+]|$)' |
+  grep -E 'mark\.(skip|xfail)|pytest\.(skip|xfail)\(|\.(skip|skipIf|only|todo|fails)\(|(^|[^[:alnum:]_])x(it|test|describe)\(' || true)
+[ -z "$skips" ] || report "skip, only or expected-failure marker added: $skips"
+
+before=$(count_tests "$base")
+after=$(count_tests HEAD)
+[ "$after" -ge "$before" ] || report "there were $before tests and now there are $after"
+
+for entry in pyproject.toml:fail_under \
+  vite.config.ts:lines vite.config.ts:functions vite.config.ts:statements vite.config.ts:branches \
+  vitest.config.ts:lines vitest.config.ts:functions vitest.config.ts:statements vitest.config.ts:branches; do
+  file=${entry%%:*}
+  key=${entry##*:}
+  old=$(threshold "$base" "$file" "$key")
+  new=$(threshold HEAD "$file" "$key")
+  if [ -n "$old" ] && awk "BEGIN { exit !(${new:-0} < $old) }"; then
+    report "$key in $file went from $old to ${new:-nothing}"
+  fi
+done
+
+[ "$failed" -eq 1 ] || exit 0
+
+if git log --format=%B "$base..HEAD" | grep '^Weakens-Checks: .'; then
+  exit 0
+fi
+echo "Restore it, or stop and ask. If a person approves it, add 'Weakens-Checks: <reason>' to the commit message."
+exit 1
+```
+
+- **Approved exceptions stay visible.** When a person approves removing a test, the commit message carries `Weakens-Checks: <reason>`; the script prints it and passes.
+- **What it does not see:** an assertion removed from a test that is still there. Mutation testing covers that.
+- It was run on 2027-01-01 in throwaway repos, on 18 cases that should pass or fail.
 
 ## Hosts
 

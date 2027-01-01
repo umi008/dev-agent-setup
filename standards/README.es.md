@@ -24,7 +24,7 @@ Vercel).
 
 - **Reproducible:** lockfile commiteado, instalación con `--locked`, runtime fijado.
 - **Con gates:** lint, formato, tipos strict, código muerto en Python, tests con piso de 80% de coverage de líneas y ramas, verificación de
-  cero comentarios y auditoría de dependencias. Nada está «en verde» hasta correr los gates y mostrar su salida.
+  cero comentarios, auditoría de dependencias y un check de que no se debilitó ningún test ni umbral. Nada está «en verde» hasta correr los gates y mostrar su salida.
 - **Sin supresiones:** ni `noqa`, ni `type: ignore`, ni `eslint-disable`. Se arregla la causa, o se
   detiene y pregunta.
 - **Sin secretos en el repo:** un hook bloquea el commit y el CI escanea el historial.

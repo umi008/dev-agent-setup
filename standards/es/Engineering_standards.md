@@ -29,6 +29,7 @@ Siempre LTS o la última estable, nunca versiones experimentales (alpha, beta, R
 | 7   | Comentarios        | Comentarios y supresiones en el código                    | `tests/test_sin_comentarios.py`                                            | regla ESLint `local/no-comments`          |
 | 8   | Dependencias       | Dependencias con vulnerabilidades conocidas               | `uv audit --locked --preview-features audit-command`                       | `pnpm audit --audit-level high`           |
 | 9   | Secretos           | Credenciales commiteadas en el historial                  | `uvx --python 3.15 pre-commit run secrets --all-files --hook-stage manual` | igual                                     |
+| 10  | Checks debilitados | Tests saltados o borrados, umbrales más bajos             | `sh scripts/no-weakening.sh`                                               | igual                                     |
 
 ## Coverage
 - El piso se declara **solo en la config de la herramienta**, nunca en el pipeline.

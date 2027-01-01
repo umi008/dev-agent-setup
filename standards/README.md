@@ -22,8 +22,8 @@ Vercel).
 ## At a glance
 
 - **Reproducible:** lockfile committed, installs with `--locked`, runtime pinned.
-- **Gated:** lint, format, strict types, dead code in Python, tests with an 80% line and branch coverage floor, a zero-comments check and a
-  dependency audit.
+- **Gated:** lint, format, strict types, dead code in Python, tests with an 80% line and branch coverage floor, a zero-comments check, a
+  dependency audit and a check that no test or threshold was weakened.
   Nothing is "green" until the gates run and their output is shown.
 - **No suppressions:** no `noqa`, `type: ignore` or `eslint-disable`. Fix the cause, or stop and ask.
 - **No secrets in the repo:** a hook blocks the commit and CI scans the history.
