@@ -7,7 +7,7 @@ repo itself.
 ## What this repo is
 
 A personal, harness-agnostic agent setup shared publicly: one engineering standard, one
-MCP list, one pinned skill set, plus the few skills I write myself under `skills/<name>/`. Minimal on
+MCP list, one curated skill set, plus the few skills I write myself under `skills/<name>/`. Minimal on
 purpose. No installer, no framework, no vendored skills.
 
 ## Ground rules

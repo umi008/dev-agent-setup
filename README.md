@@ -4,7 +4,7 @@
 
 **A portable, harness-agnostic baseline for AI coding agents.**
 
-One engineering standard · one MCP list · one pinned skill set.
+One engineering standard · one MCP list · one curated skill set.
 
 Built to run alongside [Gentle AI](https://github.com/Gentleman-Programming/gentle-ai), the harness
 layer I use — which is also where Context7 and Engram come from.
@@ -109,11 +109,13 @@ Open any coding agent — in any directory — and paste:
 Set up this machine from https://github.com/umi008/dev-agent-setup (read its files over the network;
 raw.githubusercontent.com works well). Do exactly this:
 
-1. Install the global skills by running every command in skills/SKILLS.md verbatim, then run
-   `npx skills ls -g` and show me the result.
-2. Read mcps/MCPS.md and tell me, for each server, how to declare it in the harness I am using.
+1. Install the global skills by running every command in the "Install" section of skills/SKILLS.md
+   verbatim, and show me the result of `npx skills ls -g`.
+2. Ask me if I also want the repo's own skills. If I do, clone the repo where I tell you and run the
+   `ln` commands in the "Own skills" section from the root of the clone.
+3. Read mcps/MCPS.md and tell me, for each server, how to declare it in the harness I am using.
    Inspect the environment only: never print secret values, never write them to a file.
-3. Report what you installed and what I still have to configure by hand.
+4. Report what you installed and what I still have to configure by hand.
 
 Constraints: use the published files as-is — do not modify the repository, do not invent extra files.
 ```
