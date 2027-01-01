@@ -9,9 +9,9 @@ human review does not scale. Every rule is backed by a gate that fails, not by p
 
 | What | Where |
 | --- | --- |
-| The standard | [`en/Engineering_standards.md`](en/Engineering_standards.md) |
-| Adoption prompts | [`en/adopt.md`](en/adopt.md) |
-| Examples and config | [`en/examples/`](en/examples/) |
+| The standard | [`Engineering_standards.md`](Engineering_standards.md) |
+| Adoption prompts | [`adopt.md`](adopt.md) |
+| Examples and config | [`examples/`](examples/) |
 
 The examples cover `AGENTS.md`, `README.md`, a short ADR, the tool config for each gate and a CI
 script that runs on any Linux host (GitHub Actions, Azure Pipelines, AWS CodeBuild, Oracle DevOps,
@@ -27,8 +27,8 @@ Stacks: Python 3.15 with [uv](https://docs.astral.sh/uv/), and Node/React with
 
 ## Usage
 
-1. Copy `en/Engineering_standards.md` into your repo — root or `docs/`.
-2. Give your coding agent a prompt from `en/adopt.md`:
+1. Copy `Engineering_standards.md` into your repo — root or `docs/`.
+2. Give your coding agent a prompt from `adopt.md`:
    - **New project:** configures the gates and creates `README.md` and `AGENTS.md`. No domain code
      until the gates are green.
    - **Existing repo:** a read-only audit with a verdict per area (`green`, `missing`, `broken`),
@@ -37,7 +37,7 @@ Stacks: Python 3.15 with [uv](https://docs.astral.sh/uv/), and Node/React with
 ## Verification
 
 The config and the CI script were run in minimal Python and React projects, passing and failing. What was
-run, when, and the known limits are in `en/examples/config.md` and `en/examples/ci.md`.
+run, when, and the known limits are in `examples/config.md` and `examples/ci.md`.
 
 ## License
 

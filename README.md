@@ -56,10 +56,9 @@ and the skills and skip Gentle AI entirely.
 ├── LICENSE                 MIT
 ├── standards/
 │   ├── README.md           the standard, index
-│   └── en/
-│       ├── Engineering_standards.md
-│       ├── adopt.md
-│       └── examples/       AGENTS.md, README.md, an ADR, gate config, CI
+│   ├── Engineering_standards.md
+│   ├── adopt.md
+│   └── examples/           AGENTS.md, README.md, an ADR, gate config, CI
 ├── mcps/
 │   └── MCPS.md             the MCP servers I run
 └── skills/
@@ -72,8 +71,8 @@ and the skills and skip Gentle AI entirely.
 
 ### 1. The engineering standard
 
-Copy `standards/en/Engineering_standards.md` into your repo (root or `docs/`) and hand your coding
-agent the matching prompt from `standards/en/adopt.md`: it configures the gates for Python (uv) or
+Copy `standards/Engineering_standards.md` into your repo (root or `docs/`) and hand your coding
+agent the matching prompt from `standards/adopt.md`: it configures the gates for Python (uv) or
 Node/React (pnpm) and creates a short `README.md` and `AGENTS.md`. An existing repo gets a read-only
 audit first, then a retrofit with one commit per step.
 
@@ -135,7 +134,7 @@ Context7 and Playwright need no credentials.
 ## Notes
 
 - **Editing this repo?** `AGENTS.md` at the root holds the conventions. It is not the standard you
-  install — that one is `standards/en/Engineering_standards.md`.
+  install — that one is `standards/Engineering_standards.md`.
 - **Claude Code and `AGENTS.md`.** Claude Code reads `AGENTS.md` since v2.1.277, but only when the
   project has no `CLAUDE.md`. If it has one, add the line `@AGENTS.md` to it.
 - **Skills stay upstream.** `npx skills update -g` keeps them current instead of freezing a copy here.

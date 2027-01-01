@@ -1,7 +1,7 @@
 # AGENTS.md — rules for working on this repository
 
 This repo distributes agent configuration. For general engineering conduct, follow the standard this
-repo ships: `standards/en/Engineering_standards.md`. The points below are specific to editing the
+repo ships: `standards/Engineering_standards.md`. The points below are specific to editing the
 repo itself.
 
 ## What this repo is
