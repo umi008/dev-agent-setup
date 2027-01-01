@@ -13,8 +13,6 @@ Works with **Pi** and **Claude Code** (the pair I recommend), OpenCode, Codex, A
 Cursor, Gemini CLI, Oh My Pi, and anything else that reads an `AGENTS.md`-style rules file and speaks
 MCP.
 
-[English](README.md) · [Español](README.es.md)
-
 </div>
 
 ---
@@ -53,18 +51,15 @@ and the skills and skip Gentle AI entirely.
 
 ```
 .
-├── README.md               this file (en)
-├── README.es.md            this file (es)
+├── README.md               this file
 ├── AGENTS.md               rules for working on this repo (not the standard you install)
 ├── LICENSE                 MIT
 ├── standards/
-│   ├── README.md           the standard, index (en)
-│   ├── README.es.md        the standard, index (es)
-│   ├── en/
-│   │   ├── Engineering_standards.md
-│   │   ├── adopt.md
-│   │   └── examples/       AGENTS.md, README.md, an ADR, gate config, CI
-│   └── es/                 the same, in Spanish
+│   ├── README.md           the standard, index
+│   └── en/
+│       ├── Engineering_standards.md
+│       ├── adopt.md
+│       └── examples/       AGENTS.md, README.md, an ADR, gate config, CI
 ├── mcps/
 │   └── MCPS.md             the MCP servers I run
 └── skills/

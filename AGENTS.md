@@ -6,7 +6,7 @@ repo itself.
 
 ## What this repo is
 
-A personal, harness-agnostic agent setup shared publicly: one engineering standard (bilingual), one
+A personal, harness-agnostic agent setup shared publicly: one engineering standard, one
 MCP list, one pinned skill set, plus the few skills I write myself under `skills/<name>/`. Minimal on
 purpose. No installer, no framework, no vendored skills.
 
@@ -15,13 +15,12 @@ purpose. No installer, no framework, no vendored skills.
 - **Never commit secrets.** No API keys, tokens, account ids, machine paths, or employer-internal
   names. MCP entries reference environment variables (`${TAVILY_API_KEY}`), never literals.
 - **Nothing machine-specific.** If a file only makes sense on one laptop, it does not belong here.
-- **Verify commands before documenting them.** Every CLI invocation in the READMEs or
+- **Verify commands before documenting them.** Every CLI invocation in `README.md` or
   `skills/SKILLS.md` must have been run — flags are not guessed. The `skills` CLI in particular takes
   one `-s` per skill; comma lists fail silently.
 - **Cite primary sources for harness paths and config shapes.** They come from each harness's official
   docs, not from memory.
-- **English is the reference.** Code, identifiers and the English copy of every document are authored
-  first; the Spanish copy follows.
+- **English only.** Code, identifiers and every document.
 
 ## Keep these in sync
 
@@ -29,12 +28,10 @@ A change in one place usually needs edits in the others:
 
 | If you change | Also update |
 | --- | --- |
-| the standard under `standards/en/` | its Spanish copy under `standards/es/`, keeping the same structure and file names per language |
-| the skill set | the install commands **and** the inventory in `skills/SKILLS.md`, and the skill count in `README.md` and `README.es.md` |
+| the skill set | the install commands **and** the inventory in `skills/SKILLS.md`, and the skill count in `README.md` |
 | a skill of your own under `skills/<name>/` | the "Own skills" table in `skills/SKILLS.md`; run every command its `SKILL.md` documents before committing |
-| `mcps/MCPS.md` | the MCP row in both READMEs and their credentials tables |
-| the directory layout | the layout tree in `README.md` and `README.es.md` |
-| anything in the root READMEs | its counterpart in the other language |
+| `mcps/MCPS.md` | the MCP row in `README.md` and its credentials table |
+| the directory layout | the layout tree in `README.md` |
 
 ## Non-goals
 

@@ -2,18 +2,16 @@
 
 > One short, enforceable standard so every project starts with quality and observability already solved.
 
-[English](README.md) · [Español](README.es.md)
-
 Written for coding agents, which copy what they see: a stale comment or a suppression multiplies, and
 human review does not scale. Every rule is backed by a gate that fails, not by prose.
 
 ## What's inside
 
-|                     | English                                                      | Español                                                      |
-| ------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| The standard        | [`en/Engineering_standards.md`](en/Engineering_standards.md) | [`es/Engineering_standards.md`](es/Engineering_standards.md) |
-| Adoption prompts    | [`en/adopt.md`](en/adopt.md)                                 | [`es/adoptar.md`](es/adoptar.md)                             |
-| Examples and config | [`en/examples/`](en/examples/)                               | [`es/ejemplos/`](es/ejemplos/)                               |
+| What | Where |
+| --- | --- |
+| The standard | [`en/Engineering_standards.md`](en/Engineering_standards.md) |
+| Adoption prompts | [`en/adopt.md`](en/adopt.md) |
+| Examples and config | [`en/examples/`](en/examples/) |
 
 The examples cover `AGENTS.md`, `README.md`, a short ADR, the tool config for each gate and a CI
 script that runs on any Linux host (GitHub Actions, Azure Pipelines, AWS CodeBuild, Oracle DevOps,
@@ -37,8 +35,7 @@ Stacks: Python 3.15 with [uv](https://docs.astral.sh/uv/), and Node/React with
 
 ## Usage
 
-1. Copy `en/Engineering_standards.md` (or `es/Engineering_standards.md`) into your repo — root or
-   `docs/`.
+1. Copy `en/Engineering_standards.md` into your repo — root or `docs/`.
 2. Give your coding agent a prompt from `en/adopt.md`:
    - **New project:** configures the gates and creates `README.md` and `AGENTS.md`. No domain code
      until the gates are green.
@@ -54,10 +51,6 @@ testing and property tests) were run on 2026-11-28. `scripts/ci.sh` was first ru
 container and rerun on 2026-10-20. The host snippets in `en/examples/ci.md` were
 checked against each host's documentation, not run on the hosts. Known limits are listed in those
 files.
-
-## Maintenance
-
-The two languages are separate copies: a change in one is mirrored in the other.
 
 ## License
 
