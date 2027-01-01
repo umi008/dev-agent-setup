@@ -115,15 +115,18 @@ than copied, so editing the repo edits the installed skill.
 | Skill | For |
 | --- | --- |
 | [`oss-contribute`](oss-contribute/SKILL.md) | Finds open-source issues worth taking at the difficulties you ask for, checks each repo's contribution and AI rules and whether someone already took the issue, then forks, clones, fixes and tests each one, and opens one PR per issue once you approve it. |
+| [`github-sweep`](github-sweep/SKILL.md) | Sweeps your GitHub for what is pending on your side (open PRs, review threads, conflicts, CI failures, assigned issues, notifications), fixes your PR branches when you ask, and drafts the replies for you to send. |
 
 Link them from a clone of this repo:
 
 ```bash
 ln -s "$PWD/skills/oss-contribute" ~/.agents/skills/oss-contribute
 ln -s ../../.agents/skills/oss-contribute ~/.claude/skills/oss-contribute
+ln -s "$PWD/skills/github-sweep" ~/.agents/skills/github-sweep
+ln -s ../../.agents/skills/github-sweep ~/.claude/skills/github-sweep
 ```
 
-`oss-contribute` needs an authenticated [`gh`](https://cli.github.com) and `jq`. It clones into
+Both need an authenticated [`gh`](https://cli.github.com) and `jq`. `oss-contribute` clones into
 `$OSS_WORKSPACE`, or `~/oss` when that is unset.
 
 ## Pinning
