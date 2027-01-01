@@ -12,7 +12,7 @@ environment variables, never literals.
 | **Engram** | Persistent memory across sessions and compactions. | Comes with Gentle AI. |
 
 The browser is not an MCP server here: it is the `playwright-cli` skill from
-[`skills/SKILLS.md`](../skills/SKILLS.md). Microsoft recommends the CLI for coding agents because it
+[`skills/skills-catalog.md`](../skills/skills-catalog.md). Microsoft recommends the CLI for coding agents because it
 does not load tool schemas and accessibility trees into the context; the Playwright MCP stays an
 option for long autonomous browser loops (see below).
 

@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Orders API on Python 3.15. Full standard: `Engineering_standards.md`.
+Orders API on Python 3.15. Full standard: `engineering-standards.md`.
 
 ## Commands
 - Install: `uv sync --locked`

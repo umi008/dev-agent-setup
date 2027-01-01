@@ -1,7 +1,7 @@
 # AGENTS.md — rules for working on this repository
 
 This repo distributes agent configuration. For general engineering conduct, follow the standard this
-repo ships: `standards/Engineering_standards.md`. The points below are specific to editing the
+repo ships: `standards/engineering-standards.md`. The points below are specific to editing the
 repo itself.
 
 ## What this repo is
@@ -16,11 +16,14 @@ purpose. No installer, no framework, no vendored skills.
   names. MCP entries reference environment variables (`${TAVILY_API_KEY}`), never literals.
 - **Nothing machine-specific.** If a file only makes sense on one laptop, it does not belong here.
 - **Verify commands before documenting them.** Every CLI invocation in `README.md` or
-  `skills/SKILLS.md` must have been run — flags are not guessed. The `skills` CLI in particular takes
+  `skills/skills-catalog.md` must have been run — flags are not guessed. The `skills` CLI in particular takes
   one `-s` per skill; comma lists fail silently.
 - **Cite primary sources for harness paths and config shapes.** They come from each harness's official
   docs, not from memory.
 - **English only.** Code, identifiers and every document.
+- **One naming style.** Files and folders are lowercase kebab-case, and each name says what the file
+  holds. Only the names that tools look for stay in capitals: `AGENTS.md`, `SKILL.md`, `LICENSE` and the
+  one `README.md`, at the root.
 
 ## Keep these in sync
 
@@ -28,9 +31,9 @@ A change in one place usually needs edits in the others:
 
 | If you change | Also update |
 | --- | --- |
-| the skill set | the install commands **and** the inventory in `skills/SKILLS.md` |
-| a skill of your own under `skills/<name>/` | the "Own skills" table in `skills/SKILLS.md`; run every command its `SKILL.md` documents before committing |
-| `mcps/MCPS.md` | the MCP row in `README.md` and its credentials table |
+| the skill set | the install commands **and** the inventory in `skills/skills-catalog.md` |
+| a skill of your own under `skills/<name>/` | the "Own skills" table in `skills/skills-catalog.md`; run every command its `SKILL.md` documents before committing |
+| `mcps/mcp-servers.md` | the MCP row in `README.md` and its credentials table |
 | the directory layout | the layout tree in `README.md` |
 
 ## Non-goals

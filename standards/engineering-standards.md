@@ -117,4 +117,4 @@ Not required from day one. Each practice is adopted when its condition holds, an
 From strongest to weakest: **architecture** (the error is impossible by design) > **lint, types and tests** (the gate fails) > **rules and skills** (an agent can ignore them) > **human review** (last resort). When an agent gets something wrong, first find the file it copied and fix that example; a new rule comes only if the code was not the cause. A mistake a tool can detect goes straight to a check: write the guard, watch it fail (RED), fix the cause and clean up the existing instances until it passes. One that needs judgment becomes a line in `AGENTS.md` only the second time it is corrected.
 
 ## Adoption and audit
-The prompts for a new project, a read-only audit and a retrofit are in [`adopt.md`](https://github.com/umi008/dev-agent-setup/blob/main/standards/adopt.md). A gate that does not pass, does not pass.
+The prompts for a new project, a read-only audit and a retrofit are in [`adoption-prompts.md`](https://github.com/umi008/dev-agent-setup/blob/main/standards/adoption-prompts.md). A gate that does not pass, does not pass.

@@ -278,4 +278,4 @@ Install: `uvx --python 3.15 pre-commit autoupdate && uvx --python 3.15 pre-commi
 
 ## CI
 
-See [`ci.md`](ci.md).
+See [`ci-script.md`](ci-script.md).

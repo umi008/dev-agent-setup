@@ -1,13 +1,13 @@
 # Adopt the standard
 
-Copy `Engineering_standards.md` into the repo (root or `docs/`) and give your coding agent one of these prompts. The config snippets and the examples of `AGENTS.md`, `README.md` and an ADR are in `examples/`.
+Copy `engineering-standards.md` into the repo (root or `docs/`) and give your coding agent one of these prompts. The config snippets and the examples of `AGENTS.md`, `README.md` and an ADR are in [`examples/`](examples/).
 
 ## New project
 
 ```text
-Read Engineering_standards.md and apply it to this new repo.
-1. Configure the gates and hooks from the table for the stack (Python with uv, or Node/React with pnpm), based on <path>/examples/config.md, and the CI based on <path>/examples/ci.md.
-2. Create short README.md and AGENTS.md files, based on <path>/examples/.
+Read engineering-standards.md and apply it to this new repo.
+1. Configure the gates and hooks from the table for the stack (Python with uv, or Node/React with pnpm), based on <path>/examples/gates-config.md, and the CI based on <path>/examples/ci-script.md.
+2. Create short README.md and AGENTS.md files, based on <path>/examples/readme-example.md and <path>/examples/agents-example.md.
 3. Run the gates and show me the output. Do not write domain code until they are green.
 One concern per commit. If something in the standard cannot be met, stop and ask.
 ```
@@ -17,7 +17,7 @@ One concern per commit. If something in the standard cannot be met, stop and ask
 Phase 1: audit, without editing anything.
 
 ```text
-Audit this repo against Engineering_standards.md. Read-only: do not edit anything.
+Audit this repo against engineering-standards.md. Read-only: do not edit anything.
 - Run the gates the repo supports today, even if they fail. The measured coverage is the baseline.
 - Count the existing comments and suppressions.
 - Run the secrets scan. Report each finding by file and rule, never the secret itself.
