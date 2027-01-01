@@ -28,7 +28,7 @@ A change in one place usually needs edits in the others:
 
 | If you change | Also update |
 | --- | --- |
-| the skill set | the install commands **and** the inventory in `skills/SKILLS.md`, and the skill count in `README.md` |
+| the skill set | the install commands **and** the inventory in `skills/SKILLS.md` |
 | a skill of your own under `skills/<name>/` | the "Own skills" table in `skills/SKILLS.md`; run every command its `SKILL.md` documents before committing |
 | `mcps/MCPS.md` | the MCP row in `README.md` and its credentials table |
 | the directory layout | the layout tree in `README.md` |

@@ -4,7 +4,15 @@
 One standard so every project starts with quality and observability already solved. The tool can be changed with a written reason; what each gate catches cannot. A rule is worth what its mechanism is worth: what is not executed degrades into text and gets ignored. It is designed for agents, which copy what they see: a stale comment or a suppression multiplies, and human review does not scale.
 
 ## Hard rules (MUST / NEVER)
-Commit the lockfile and install with `--locked` / `--frozen-lockfile`; add dependencies only with `uv add` / `pnpm add`, never by editing a lockfile or activating a venv by hand. The package manager's supply-chain defaults stay on: pnpm's `minimumReleaseAge` and `blockExoticSubdeps` are never lowered or disabled. Secrets never enter the repo: `.env` is git-ignored, `.env.example` lists names only, and values come from the environment. Strict types passing and 80% coverage, never lowered to turn green. One concern per commit, with the tests alongside the code, and never `--no-verify`, `--force`, `|| true` or skip markers. Zero comments (the why goes in names, tests or ADRs; only docstrings or JSDoc on the public API) and zero workarounds or suppressions (`noqa`, `type: ignore`, `ty: ignore`, `@ts-ignore`, `eslint-disable`, `pragma`, `fmt: off`): fix the cause, and if that is not possible today, stop and ask. One pattern, one way: copy the existing example. Nothing is declared "green" without running the gates and showing their output.
+- **Dependencies:** commit the lockfile and install with `--locked` / `--frozen-lockfile`. Add them only with `uv add` / `pnpm add`, never by editing a lockfile or activating a venv by hand.
+- **Supply chain:** pnpm's `minimumReleaseAge` and `blockExoticSubdeps` are never lowered or disabled.
+- **Secrets:** never in the repo. `.env` is git-ignored, `.env.example` lists names only, and values come from the environment.
+- **Types and coverage:** strict types pass and coverage is 80%, never lowered to turn green.
+- **Commits:** one concern each, with the tests alongside the code. Never `--no-verify`, `--force`, `|| true` or skip markers.
+- **Zero comments:** the why goes in names, tests or ADRs. Only docstrings or JSDoc on the public API.
+- **Zero workarounds or suppressions** (`noqa`, `type: ignore`, `ty: ignore`, `@ts-ignore`, `eslint-disable`, `pragma`, `fmt: off`): fix the cause, and if that is not possible today, stop and ask.
+- **One pattern, one way:** copy the existing example.
+- **Green means shown:** nothing is declared "green" without running the gates and showing their output.
 
 ## Versions
 Always LTS or the latest stable release, never experimental versions (alpha, beta, RC, nightly) unless the user explicitly asks for them.
@@ -109,6 +117,4 @@ Not required from day one. Each practice is adopted when its condition holds, an
 From strongest to weakest: **architecture** (the error is impossible by design) > **lint, types and tests** (the gate fails) > **rules and skills** (an agent can ignore them) > **human review** (last resort). When an agent gets something wrong, first find the file it copied and fix that example; a new rule comes only if the code was not the cause. A mistake a tool can detect goes straight to a check: write the guard, watch it fail (RED), fix the cause and clean up the existing instances until it passes. One that needs judgment becomes a line in `AGENTS.md` only the second time it is corrected.
 
 ## Adoption and audit
-- **New project:** this document lives in the repo from the start, and the gates are green before any domain code is written.
-- **Existing repo:** add this document to the repo and ask the agent to apply it. First a read-only audit, where each `broken` comes with the command and its real output; nothing is fixed while auditing. Then a retrofit with one commit per step: reproducibility → lint, format and hooks → types (`src/` first) → tests and floor → comment, suppression and dead code cleanup → dependency audit → CI → structure, docs and observability.
-- **Verdict:** per area (reproducibility, gates, hooks and CI, structure and docs, observability, tests, delivery), each one `green`, `missing` or `broken`. A gate that does not pass, does not pass.
+The prompts for a new project, a read-only audit and a retrofit are in [`adopt.md`](https://github.com/umi008/dev-agent-setup/blob/main/standards/en/adopt.md). A gate that does not pass, does not pass.

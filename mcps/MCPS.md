@@ -8,8 +8,8 @@ environment variables, never literals.
 | Server | What it is for | Where it comes from |
 | --- | --- | --- |
 | **Tavily** | Web search, for harnesses that do not ship a native search provider chain. | `npx -y tavily-mcp@latest` — reads `TAVILY_API_KEY` from the environment. |
-| **Context7** | Live documentation for libraries and frameworks, instead of trusting memory. | Comes with Gentle AI — nothing to configure. |
-| **Engram** | Persistent memory across sessions and compactions. | Comes with Gentle AI — nothing to configure. |
+| **Context7** | Live documentation for libraries and frameworks, instead of trusting memory. | Comes with Gentle AI. |
+| **Engram** | Persistent memory across sessions and compactions. | Comes with Gentle AI. |
 
 The browser is not an MCP server here: it is the `playwright-cli` skill from
 [`skills/SKILLS.md`](../skills/SKILLS.md). Microsoft recommends the CLI for coding agents because it
@@ -18,8 +18,8 @@ option for long autonomous browser loops (see below).
 
 ## Canonical block
 
-Only Tavily is configured by hand; Context7 and Engram are provided by [Gentle
-AI](https://github.com/Gentleman-Programming/gentle-ai).
+Only Tavily is configured by hand. Do not declare Context7 or Engram again: it loads a second copy of
+the same tools.
 
 ```json
 {
@@ -49,8 +49,9 @@ With Exa the hosted server is the shortest path: it starts keyless, you add `?lo
 `x-api-key` header once you want your own quota, and you only need the local package when the client
 cannot speak remote MCP.
 
-Pick **one** search server. Two search providers in the same session duplicate the tool surface and
-burn two API calls for one question.
+Pick **one** search provider, and none if your harness has its own: Oh My Pi, for example, reads
+`TAVILY_API_KEY` directly and exposes a native `web_search`. Two of them duplicate the tools and burn
+two API calls for one question.
 
 ## Optional: Playwright MCP
 
@@ -75,8 +76,3 @@ It needs no credentials. Use it or the `playwright-cli` skill for a given task, 
 - **`${VAR}` expansion is not universal.** Claude Code expands it in MCP config; a harness that does
   not will pass the literal string. Inline the key in your own config file (never in a repo), or export
   the variable before launching the harness.
-- **Drop Tavily where search is built in.** Oh My Pi reads `TAVILY_API_KEY` directly and exposes a
-  native `web_search` tool. Running the MCP server too duplicates tools and burns two API calls for one
-  question.
-- **Drop Context7 and Engram where they are already provided.** Both ship with Gentle AI; declaring
-  them again in your own config loads a second copy of the same tools.

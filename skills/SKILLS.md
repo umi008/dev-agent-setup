@@ -1,6 +1,6 @@
 # Skills
 
-Twenty-seven agent skills, installed **globally** from their upstream repos with the
+Agent skills, installed **globally** from their upstream repos with the
 [`skills`](https://skills.sh) CLI. Nothing is vendored here: they stay upstream so
 `npx skills update -g` keeps them current.
 
