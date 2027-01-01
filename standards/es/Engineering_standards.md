@@ -41,6 +41,7 @@ Siempre LTS o la última estable, nunca versiones experimentales (alpha, beta, R
 - **Módulos profundos:** un módulo, una interfaz pública pequeña. Quien lo llama nunca tiene que ejecutar sus pasos en el orden correcto.
 - **Una forma, sin restos:** un reemplazo migra a todos los que llaman al código viejo y lo borra en el mismo pull request. Si no se puede, para y pregunta.
 - **Invariantes:** donde cambian datos guardados, verifica lo que siempre debe cumplirse y lanza un error si no se cumple. Nunca `assert`, que `python -O` elimina.
+- **Sin fallbacks silenciosos:** un error se maneja donde hay una forma real de recuperarse, por su tipo específico, o se lanza. Nunca un catch que se lo traga o devuelve un valor por defecto sin un `WARN`.
 
 ## Tests
 - **Unit:** cada regla de negocio, rama y ruta de error, sin I/O.

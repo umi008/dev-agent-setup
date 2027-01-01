@@ -25,7 +25,7 @@ dev = ["hypothesis", "mutmut", "pytest", "pytest-cov", "pytest-randomly", "pytes
 line-length = 100
 
 [tool.ruff.lint]
-extend-select = ["ANN"]
+extend-select = ["ANN", "BLE001", "S110", "S112"]
 
 [tool.ty.rules]
 all = "error"
@@ -74,6 +74,7 @@ First use: `uv lock && uv sync --locked`. Then, the gates from the table.
 - **Mutation testing: `uv run mutmut run`, then `uv run mutmut results`** lists the surviving mutants and `uv run mutmut show <name>` prints the change that no test noticed. `mutmut run` exits 0 even with survivors, which is why it is a check before calling a change done and not a gate. It works on a copy in `mutants/`: that folder goes in `.gitignore`, and `testpaths = ["tests"]` keeps pytest from collecting the copied tests.
 - **Strict types are ty plus ruff.** ty has no `strict` switch: `all = "error"` turns on every rule, the opt-in ones included (`missing-type-argument`, `division-by-zero`, `possibly-missing-attribute`), and promotes warnings to errors. ty infers the types of unannotated functions instead of rejecting them, so ruff's `ANN` rules are the ones that require the annotations, as `strict` did in mypy. ty has no plugins: a project that depends on a mypy plugin (Django, the pydantic plugin) stays on mypy and writes it down as an exception.
 - **`vulture` scans `src` only.** Adding `tests` would hide code that only its own test uses. It does not see what a framework calls, such as a FastAPI route or a pydantic field: those go in `[tool.vulture]`, as `ignore_decorators = ["@router.*"]` and `ignore_names = ["total"]`. Nothing else goes there; dead code is deleted, and a whitelist that hides it is a suppression.
+- **Silent fallbacks are a lint error.** `BLE001` rejects `except Exception` that does not raise or log the exception, and `S110` and `S112` reject `except` with only `pass` or `continue`; in TypeScript, `no-empty` rejects an empty `catch`. Run on 2027-01-01 with ruff 0.17.8. They do not see a specific exception that is ignored (`except OSError: pass`).
 - **`uv audit` is a uv preview.** `--preview-features audit-command` accepts it explicitly and silences the warning; `--locked` audits the committed lockfile. It fails on any known vulnerability, and `uv lock --upgrade-package <name>` moves the package to a fixed version.
 
 ## Frontend (Node / React)
@@ -208,7 +209,7 @@ export default defineConfig([
   {
     files: ["src/**/*.{ts,tsx}", "tests/**/*.{ts,tsx}"],
     plugins: { local: { rules: { "no-comments": noComments } } },
-    rules: { "local/no-comments": "error" },
+    rules: { "local/no-comments": "error", "no-empty": "error" },
   },
 ]);
 ```

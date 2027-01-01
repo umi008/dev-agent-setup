@@ -41,6 +41,7 @@ Always LTS or the latest stable release, never experimental versions (alpha, bet
 - **Deep modules:** one module, one small public interface. Callers never have to run its steps in the right order.
 - **One way, no leftovers:** a replacement migrates every caller and deletes the old code in the same pull request. If it cannot, stop and ask.
 - **Invariants:** where stored data changes, check what must always hold and raise if it does not. Never `assert`, which `python -O` removes.
+- **No silent fallbacks:** an error is handled where there is a real way to recover, by its specific type, or it is raised. Never a catch that swallows it or returns a default without a `WARN`.
 
 ## Tests
 - **Unit:** every business rule, branch and error path, no I/O.

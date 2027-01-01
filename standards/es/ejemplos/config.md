@@ -25,7 +25,7 @@ dev = ["hypothesis", "mutmut", "pytest", "pytest-cov", "pytest-randomly", "pytes
 line-length = 100
 
 [tool.ruff.lint]
-extend-select = ["ANN"]
+extend-select = ["ANN", "BLE001", "S110", "S112"]
 
 [tool.ty.rules]
 all = "error"
@@ -74,6 +74,7 @@ Primer uso: `uv lock && uv sync --locked`. Después, los gates de la tabla.
 - **Mutation testing: `uv run mutmut run`, y después `uv run mutmut results`** lista los mutantes que sobreviven y `uv run mutmut show <nombre>` imprime el cambio que ningún test notó. `mutmut run` sale con 0 aunque haya sobrevivientes, por eso es una verificación antes de dar un cambio por hecho y no un gate. Trabaja sobre una copia en `mutants/`: esa carpeta va en `.gitignore`, y `testpaths = ["tests"]` evita que pytest recoja los tests copiados.
 - **Los tipos strict son ty más ruff.** ty no tiene un interruptor `strict`: `all = "error"` enciende todas las reglas, incluidas las opcionales (`missing-type-argument`, `division-by-zero`, `possibly-missing-attribute`), y sube los avisos a errores. ty infiere los tipos de las funciones sin anotar en vez de rechazarlas, así que las reglas `ANN` de ruff son las que exigen las anotaciones, como hacía `strict` en mypy. ty no tiene plugins: un proyecto que depende de un plugin de mypy (Django, el plugin de pydantic) se queda en mypy y lo deja escrito como excepción.
 - **`vulture` revisa solo `src`.** Agregar `tests` escondería el código que solo usa su propio test. No ve lo que llama un framework, como una ruta de FastAPI o un campo de pydantic: eso va en `[tool.vulture]`, como `ignore_decorators = ["@router.*"]` e `ignore_names = ["total"]`. Nada más va ahí; el código muerto se borra, y una whitelist que lo esconde es una supresión.
+- **Los fallbacks silenciosos son un error de lint.** `BLE001` rechaza un `except Exception` que no lanza ni loguea la excepción, y `S110` y `S112` rechazan un `except` con solo `pass` o `continue`; en TypeScript, `no-empty` rechaza un `catch` vacío. Se corrió el 2027-01-01 con ruff 0.17.8. No ven una excepción específica que se ignora (`except OSError: pass`).
 - **`uv audit` es una preview de uv.** `--preview-features audit-command` la acepta de forma explícita y silencia el aviso; `--locked` audita el lockfile commiteado. Falla ante cualquier vulnerabilidad conocida, y `uv lock --upgrade-package <nombre>` lleva el paquete a una versión corregida.
 
 ## Frontend (Node / React)
@@ -208,7 +209,7 @@ export default defineConfig([
   {
     files: ["src/**/*.{ts,tsx}", "tests/**/*.{ts,tsx}"],
     plugins: { local: { rules: { "no-comments": noComments } } },
-    rules: { "local/no-comments": "error" },
+    rules: { "local/no-comments": "error", "no-empty": "error" },
   },
 ]);
 ```
