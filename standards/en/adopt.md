@@ -34,3 +34,13 @@ Apply the retrofit, one commit per step and in this order: reproducibility (pinn
 - If tests have to be deleted, a gate only passes by weakening it, or a secret turns up in the history, stop and ask.
 When done, run the gates and show me the output.
 ```
+
+## Your global instructions file
+
+Agents follow a stale `AGENTS.md` even when they notice that the code does something else. Add this to your own global file (`~/.claude/CLAUDE.md` in Claude Code), not to the repo:
+
+```text
+When a repository's documentation and its existing code disagree, follow the conventions used in the existing code, and in your final reply point out each inconsistency you found between the documentation and the code.
+```
+
+The adoption prompts above are the exception: there, the code is what changes. The sentence was measured in [Stale Instruction Files Override the Code in Coding Agents](https://arxiv.org/abs/2610.30571).

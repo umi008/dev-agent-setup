@@ -47,11 +47,12 @@ Always LTS or the latest stable release, never experimental versions (alpha, bet
 - **E2E:** optional, only the key flows.
 - **Hermetic and parallel:** no shared state; `tmp_path`, ephemeral ports, zero network after sync, no ordering between tests. They must run the same from a clean clone. In Python, `pytest-xdist` (`-n auto`) runs them in parallel and `pytest-randomly` shuffles their order on every run; Vitest already runs test files in parallel.
 - **Bug fix:** starts with a test that reproduces the bug. Without it, the fix is postponed.
+- **The whole request:** a reproducing test proves one case. Before a change is called done, every requirement and every caller of the changed code has a check that covers it.
 - **Behavior, not implementation:** tests assert what is observable. A flaky test goes to quarantine; it is not tolerated.
 - **Test strength:** coverage shows that the code ran, not that a test would notice it breaking. Before a change is called done, mutation testing runs on the code it touched (`uv run mutmut run`, `pnpm exec stryker run`), and each surviving mutant gets the missing assertion or a reason in the pull request. It is not a CI gate: it costs one test run per mutant.
 - **Properties:** parsers, serialization, calculations and validation get, besides examples, a property test that states an invariant (`parse(dump(x)) == x`, a discount never raises the price): Hypothesis in Python, `@fast-check/vitest` in Node. The minimal counterexample it prints becomes a fixed example test.
 - **Rewrites and migrations:** proven by differential, not by reading. The old implementation stays as the oracle, both receive the same inputs and the outputs must match exactly; a difference is a bug until it is explained. An updated snapshot is reviewed like code: regenerating it to turn green is weakening a test.
-- **Done means seen working:** green tests are necessary, not sufficient. A UI change is checked in a real browser (`playwright-cli`), and a CLI or API change is run once end to end, before it is called done. The evidence is chosen before the fix: what would convince a reviewer (a recording of the flow, a trace, the command and its output), and the agent delivers that artifact. "Tests passed" is not evidence.
+- **Done means seen working:** green tests are necessary, not sufficient. A UI change is checked in a real browser (`playwright-cli`), and a CLI or API change is run once end to end, before it is called done. The evidence is chosen before the fix: what would convince a reviewer (a recording of the flow, a trace, the command and its output), and the agent delivers that artifact. "Tests passed" is not evidence. How to start the app, check that it is up, drive its main flow and collect that evidence lives in one `verify` skill inside the repo, so no session has to rediscover it.
 
 ## Structure
 - **Common root:** `README.md`, `AGENTS.md`, `.pre-commit-config.yaml`, pipeline, `.gitignore`, manifest with lockfile and pinned runtime.
@@ -88,12 +89,14 @@ Not required from day one. Each practice is adopted when its condition holds, an
 - **Read-only tests for the implementer:** when one agent or model writes the tests and another writes the code. The tests land in their own commit first, and the implementer's harness denies it edits to test paths (in Claude Code, an `Edit(...)` deny rule under `permissions`). An implementer that can edit the tests learns to make them pass instead of making the code right.
 - **Architecture gate:** when the code has layers or domains whose dependencies must go one way. `import-linter` (Python) or `dependency-cruiser` (Node) joins the gates, and its error message says how to fix the violation, because the agent is the one reading it.
 - **Sandbox:** when an agent runs unattended. It runs in the harness sandbox with a network allowlist, in its own git worktree.
-- **Review by another model:** when an agent reviews a pull request. The reviewer is a different model from the author, which does not share its blind spots.
+- **Autonomous loop:** when an agent works through a list on its own. The list is finite, and each item runs in a fresh session with its state in files and git. A check the agent cannot edit decides whether an item is done, never the agent's own judgment. Turns, spend and failed attempts have a hard cap, and the loop never merges.
+- **Review by another agent:** when an agent reviews a pull request. It starts from a clean context with the request and the diff, not the author's reasoning, and each finding names the file, the line and how to reproduce it. A different model may catch other bugs, but not always. Its review is advice, never the gate.
 - **Code owners:** when more than one person reviews. `CODEOWNERS` routes human review to the tests and to what costs most when it fails: auth, permissions, payments and user data.
 
 ## When to stop and ask
 - The structure contradicts the gates and fixing it moves half the repo. Do not force it or half-do it: report the real scope of the move.
 - A gate only passes if it is weakened.
+- A test or check looks wrong, contradicts the request or cannot be met. Report it with the evidence; never edit it, skip it or write code only to satisfy it.
 - There is a lockfile conflict, or a dependency does not resolve under the pinned runtime.
 - A secret shows up in the history: it is rotated first. Deleting the file does not fix it.
 - The CI platform or the VCS host is unknown.
@@ -101,7 +104,7 @@ Not required from day one. Each practice is adopted when its condition holds, an
 **Report the blocker. Never weaken anything silently.**
 
 ## Enforcement ladder
-From strongest to weakest: **architecture** (the error is impossible by design) > **lint, types and tests** (the gate fails) > **rules and skills** (an agent can ignore them) > **human review** (last resort). When an agent gets something wrong, first find the file it copied and fix that example; a new rule comes only if the code was not the cause. A mistake the agent makes once becomes a line in `AGENTS.md`. If it is corrected twice, climb one rung: write the guard, watch it fail (RED), fix the cause and clean up the existing instances until it passes.
+From strongest to weakest: **architecture** (the error is impossible by design) > **lint, types and tests** (the gate fails) > **rules and skills** (an agent can ignore them) > **human review** (last resort). When an agent gets something wrong, first find the file it copied and fix that example; a new rule comes only if the code was not the cause. A mistake a tool can detect goes straight to a check: write the guard, watch it fail (RED), fix the cause and clean up the existing instances until it passes. One that needs judgment becomes a line in `AGENTS.md` only the second time it is corrected.
 
 ## Adoption and audit
 - **New project:** this document lives in the repo from the start, and the gates are green before any domain code is written.

@@ -36,6 +36,6 @@ docs/decisiones.md
 
 ## Detente y pregunta
 - Si un gate solo pasa debilitándolo (bajar `fail_under`, desactivar una regla).
-- Si hay que borrar o reescribir tests existentes.
+- Si hay que borrar o reescribir tests existentes, o uno parece equivocado o imposible de cumplir.
 - Si hay conflicto de lockfile o una dependencia no resuelve.
 - Si aparece un secreto en el historial: se reporta, hay que rotarlo.

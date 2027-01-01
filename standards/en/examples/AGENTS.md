@@ -36,6 +36,6 @@ docs/decisions.md
 
 ## Stop and ask
 - If a gate only passes by weakening it (lowering `fail_under`, disabling a rule).
-- If existing tests have to be deleted or rewritten.
+- If existing tests have to be deleted or rewritten, or one looks wrong or impossible to meet.
 - If there is a lockfile conflict or a dependency does not resolve.
 - If a secret shows up in the history: report it, it has to be rotated.

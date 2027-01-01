@@ -34,3 +34,13 @@ Aplica el retrofit, un commit por paso y en este orden: reproducibilidad (runtim
 - Si hay que borrar tests, un gate solo pasa debilitándolo, o aparece un secreto en el historial, detente y pregunta.
 Al terminar, corre los gates y muéstrame la salida.
 ```
+
+## Tu archivo global de instrucciones
+
+Los agentes siguen un `AGENTS.md` viejo aunque noten que el código hace otra cosa. Agrega esto a tu propio archivo global (`~/.claude/CLAUDE.md` en Claude Code), no al repo:
+
+```text
+Cuando la documentación de un repositorio y su código existente se contradigan, sigue las convenciones del código existente, y en tu respuesta final señala cada inconsistencia que encontraste entre la documentación y el código.
+```
+
+Los prompts de adopción de arriba son la excepción: ahí lo que cambia es el código. La frase se midió en inglés en [Stale Instruction Files Override the Code in Coding Agents](https://arxiv.org/abs/2610.30571).

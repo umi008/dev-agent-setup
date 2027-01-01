@@ -47,11 +47,12 @@ Siempre LTS o la última estable, nunca versiones experimentales (alpha, beta, R
 - **E2E:** opcional, solo los flujos importantes.
 - **Herméticos y paralelos:** sin estado compartido, con `tmp_path`, puertos efímeros, cero red tras el sync y sin orden entre tests. Deben correr igual desde un clon limpio. En Python, `pytest-xdist` (`-n auto`) los corre en paralelo y `pytest-randomly` baraja su orden en cada corrida; Vitest ya corre los archivos de test en paralelo.
 - **Bug fix:** empieza con un test que reproduce el bug. Sin ese test, el fix está pospuesto.
+- **Todo lo pedido:** un test que reproduce el bug prueba un caso. Antes de dar un cambio por hecho, cada requisito y cada lugar que llama al código cambiado tiene un check que lo cubre.
 - **Comportamiento, no implementación:** los tests afirman lo observable. Un test flaky pasa a cuarentena, no se tolera.
 - **Fuerza de los tests:** el coverage muestra que el código corrió, no que un test notaría si se rompe. Antes de dar un cambio por hecho, el mutation testing corre sobre el código que tocó (`uv run mutmut run`, `pnpm exec stryker run`), y cada mutante que sobrevive recibe la aserción que falta o una razón en el pull request. No es un gate de CI: cuesta una corrida de tests por mutante.
 - **Propiedades:** parsers, serialización, cálculos y validación llevan, además de ejemplos, un test de propiedad que enuncia un invariante (`parse(dump(x)) == x`, un descuento nunca sube el precio): Hypothesis en Python, `@fast-check/vitest` en Node. El contraejemplo mínimo que imprime se vuelve un test de ejemplo fijo.
 - **Reescrituras y migraciones:** se prueban por diferencial, no leyendo. La implementación vieja queda como oráculo, las dos reciben las mismas entradas y las salidas deben coincidir exactamente; una diferencia es un bug hasta que se explica. Un snapshot actualizado se revisa como código: regenerarlo para ponerlo en verde es debilitar un test.
-- **Hecho es visto funcionando:** los tests en verde son necesarios, no suficientes. Un cambio de UI se revisa en un navegador real (`playwright-cli`), y un cambio de CLI o API se corre una vez de punta a punta, antes de darlo por hecho. La evidencia se decide antes del fix: lo que convencería a quien revisa (una grabación del flujo, un trace, el comando y su salida), y el agente entrega ese artefacto. "Los tests pasaron" no es evidencia.
+- **Hecho es visto funcionando:** los tests en verde son necesarios, no suficientes. Un cambio de UI se revisa en un navegador real (`playwright-cli`), y un cambio de CLI o API se corre una vez de punta a punta, antes de darlo por hecho. La evidencia se decide antes del fix: lo que convencería a quien revisa (una grabación del flujo, un trace, el comando y su salida), y el agente entrega ese artefacto. "Los tests pasaron" no es evidencia. Cómo arrancar la app, comprobar que está arriba, recorrer su flujo principal y juntar esa evidencia vive en una skill `verify` dentro del repo, para que ninguna sesión tenga que redescubrirlo.
 
 ## Estructura
 - **Raíz común:** `README.md`, `AGENTS.md`, `.pre-commit-config.yaml`, pipeline, `.gitignore`, manifiesto con lockfile y runtime pineado.
@@ -88,12 +89,14 @@ No se exige desde el día uno. Cada práctica se adopta cuando se cumple su cond
 - **Tests de solo lectura para quien implementa:** cuando un agente o modelo escribe los tests y otro escribe el código. Los tests entran primero en su propio commit, y el harness de quien implementa le niega editar rutas de tests (en Claude Code, una regla `Edit(...)` de deny bajo `permissions`). Quien implementa y puede editar los tests aprende a hacerlos pasar en vez de dejar el código bien.
 - **Gate de arquitectura:** cuando el código tiene capas o dominios cuyas dependencias deben ir en un solo sentido. `import-linter` (Python) o `dependency-cruiser` (Node) se suma a los gates, y su mensaje de error dice cómo arreglar la violación, porque quien lo lee es el agente.
 - **Sandbox:** cuando un agente corre sin supervisión. Corre en el sandbox del harness con una allowlist de red, en su propio git worktree.
-- **Revisión con otro modelo:** cuando un agente revisa un pull request. El revisor es un modelo distinto del autor, que no comparte sus puntos ciegos.
+- **Loop autónomo:** cuando un agente avanza solo por una lista. La lista es finita, y cada punto corre en una sesión nueva con su estado en archivos y git. Un check que el agente no puede editar decide si un punto está hecho, nunca su propio juicio. Los turnos, el gasto y los intentos fallidos tienen un tope duro, y el loop nunca mergea.
+- **Revisión con otro agente:** cuando un agente revisa un pull request. Empieza con un contexto limpio, con lo pedido y el diff, no con el razonamiento del autor, y cada hallazgo dice el archivo, la línea y cómo reproducirlo. Un modelo distinto puede encontrar otros bugs, pero no siempre. Su revisión es un consejo, nunca el gate.
 - **Code owners:** cuando revisa más de una persona. `CODEOWNERS` dirige la revisión humana a los tests y a lo que más cuesta cuando falla: auth, permisos, pagos y datos de usuarios.
 
 ## Cuándo detenerse y preguntar
 - La estructura contradice los gates y arreglarla mueve medio repo. No se fuerza ni se hace a medias: se reporta el alcance real del movimiento.
 - Un gate solo pasa si se debilita.
+- Un test o check parece equivocado, contradice lo pedido o no se puede cumplir. Se reporta con la evidencia; nunca se edita, se salta ni se escribe código solo para satisfacerlo.
 - Hay conflicto de lockfile, o una dependencia no resuelve bajo el runtime pineado.
 - Aparece un secreto en el historial: primero se rota. Borrar el archivo no lo arregla.
 - No se conoce la plataforma de CI ni el host de VCS.
@@ -101,7 +104,7 @@ No se exige desde el día uno. Cada práctica se adopta cuando se cumple su cond
 **Se reporta el bloqueo. Nunca se debilita en silencio.**
 
 ## Escala de enforcement
-De más fuerte a más débil: **arquitectura** (el error es imposible por diseño) > **lint, tipos y tests** (el gate falla) > **reglas y skills** (un agente puede ignorarlas) > **revisión humana** (último recurso). Cuando un agente se equivoca, primero se busca el archivo que copió y se arregla ese ejemplo; una regla nueva solo entra si la causa no estaba en el código. Un error que el agente comete una vez se vuelve una línea en `AGENTS.md`. Si se corrige dos veces, se sube un peldaño: se escribe el guard, se ve fallar (RED), se arregla la causa y se limpian las instancias hasta que pase.
+De más fuerte a más débil: **arquitectura** (el error es imposible por diseño) > **lint, tipos y tests** (el gate falla) > **reglas y skills** (un agente puede ignorarlas) > **revisión humana** (último recurso). Cuando un agente se equivoca, primero se busca el archivo que copió y se arregla ese ejemplo; una regla nueva solo entra si la causa no estaba en el código. Un error que una herramienta puede detectar va directo a un check: se escribe el guard, se ve fallar (RED), se arregla la causa y se limpian las instancias hasta que pase. Uno que requiere criterio se vuelve una línea en `AGENTS.md` solo la segunda vez que se corrige.
 
 ## Adopción y auditoría
 - **Proyecto nuevo:** este documento vive en el repo desde el inicio, y los gates quedan en verde antes de escribir código de dominio.
